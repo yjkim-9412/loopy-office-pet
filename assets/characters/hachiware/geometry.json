@@ -1,0 +1,1446 @@
+{
+  "clock": {
+    "sha256": "b25ac0aed1b59b04bd776aaead709453320853b58254779ecbc4c92ead1bb78a",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 186.686,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.791,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.343,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.105,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.105,
+        "baseline": 242
+      }
+    ]
+  },
+  "write": {
+    "sha256": "aaef11fc4c7301859467883f145d16c558a16c3c9fed7a5da8a6cb4674e21720",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "todo": {
+    "sha256": "d881237197007237ed6df5d73bfdcad5b8c935154f9341b2d35105b65450dc62",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.551,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.551,
+        "baseline": 242
+      }
+    ]
+  },
+  "filing": {
+    "sha256": "10642cabd4688c4cf18358304a18f1248cf916ad4492cbf73213d7f7df2bf687",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.599,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.599,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.599,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "coffee": {
+    "sha256": "14684e97453a70f9fc77ab73d50686dedfefb9a11fc6c3cfedc5289a49501e8a",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "typing": {
+    "sha256": "2abeef666b6477ce34744dde31b951b886935336c320af2dd11afecfb1dc933c",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.538,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.538,
+        "baseline": 242
+      },
+      {
+        "headWidth": 193.768,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "celebrate": {
+    "sha256": "7f9fb161a84166f4b8329d762687e84ea38fd7ab337387f5f618972fff7c3908",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 188.319,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.44,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.879,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.121,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.121,
+        "baseline": 242
+      },
+      {
+        "headWidth": 192.242,
+        "baseline": 242
+      }
+    ]
+  },
+  "pack": {
+    "sha256": "86659c102f3b72d8c270a2fa93021a52920ff3afda00c2b1fd00d59720c531e9",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 187.758,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.198,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.758,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.121,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.879,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.121,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.681,
+        "baseline": 242
+      },
+      {
+        "headWidth": 193.363,
+        "baseline": 242
+      }
+    ]
+  },
+  "idle": {
+    "sha256": "aae883a73ed9cafb00a46254f848750775bbf63f642d98ef23a0e2b2bacd5351",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 188.108,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.649,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.189,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.27,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.73,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.351,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.811,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.351,
+        "baseline": 242
+      }
+    ]
+  },
+  "walk": {
+    "sha256": "b3e032274f7a8953a3f33322317f17cf0d5f546f781be90cb0e95a53a89b2836",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "wave": {
+    "sha256": "94e6136162a508c913e777a9e28ef6f6660483e9a8bed26d56ce061f9d1bce12",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.454,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.454,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "doze": {
+    "sha256": "7797874680c043aec47c4b31f3d508af1dfadc35be003f527d0a26d463d1d170",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 188.43,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.43,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.477,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.047,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.047,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 192.094,
+        "baseline": 242
+      }
+    ]
+  },
+  "grab": {
+    "sha256": "118ccdb82a68044ccc221d865cbdb6cfd7903eb142002d17fb85f0e96b6754b1",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 183.667,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.528,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.889,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "held": {
+    "sha256": "9dca8898240ede6f40129aa488d2568637e6161691a82256d0401ff67b657b65",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 184.663,
+        "baseline": 220
+      },
+      {
+        "headWidth": 188.568,
+        "baseline": 220
+      },
+      {
+        "headWidth": 187.453,
+        "baseline": 220
+      },
+      {
+        "headWidth": 190.8,
+        "baseline": 220
+      },
+      {
+        "headWidth": 189.684,
+        "baseline": 220
+      },
+      {
+        "headWidth": 189.684,
+        "baseline": 220
+      },
+      {
+        "headWidth": 190.8,
+        "baseline": 220
+      },
+      {
+        "headWidth": 191.358,
+        "baseline": 220
+      }
+    ]
+  },
+  "drag": {
+    "sha256": "f5f1461547967880cd23408268305e66d6300cdd4e8afe61c88eae312e434d6a",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 179.298,
+        "baseline": 220
+      },
+      {
+        "headWidth": 178.734,
+        "baseline": 220
+      },
+      {
+        "headWidth": 178.734,
+        "baseline": 220
+      },
+      {
+        "headWidth": 179.298,
+        "baseline": 220
+      },
+      {
+        "headWidth": 179.298,
+        "baseline": 220
+      },
+      {
+        "headWidth": 179.298,
+        "baseline": 220
+      },
+      {
+        "headWidth": 179.298,
+        "baseline": 220
+      },
+      {
+        "headWidth": 178.734,
+        "baseline": 220
+      }
+    ]
+  },
+  "dizzy": {
+    "sha256": "1a2aeaf6e066919c0d25e0daa36dfcc0c0d74e4a8ba4a583e631d7abc2169025",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 185.079,
+        "baseline": 220
+      },
+      {
+        "headWidth": 185.64,
+        "baseline": 220
+      },
+      {
+        "headWidth": 182.836,
+        "baseline": 220
+      },
+      {
+        "headWidth": 187.884,
+        "baseline": 220
+      },
+      {
+        "headWidth": 185.079,
+        "baseline": 220
+      },
+      {
+        "headWidth": 188.444,
+        "baseline": 220
+      },
+      {
+        "headWidth": 189.566,
+        "baseline": 220
+      },
+      {
+        "headWidth": 189.005,
+        "baseline": 220
+      }
+    ]
+  },
+  "aim": {
+    "sha256": "7bfdc672b29c345c9efde24489d46ec80502abc35376d235269c72d3e37ee915",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 188.357,
+        "baseline": 220
+      },
+      {
+        "headWidth": 188.357,
+        "baseline": 220
+      },
+      {
+        "headWidth": 189.452,
+        "baseline": 220
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 220
+      },
+      {
+        "headWidth": 190.548,
+        "baseline": 220
+      },
+      {
+        "headWidth": 190.548,
+        "baseline": 220
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 220
+      },
+      {
+        "headWidth": 192.19,
+        "baseline": 220
+      }
+    ]
+  },
+  "land": {
+    "sha256": "558b25fa243d3c36417b20531c308f63b93e19a964e3a938e67dc2342ecad049",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 185.632,
+        "baseline": 242
+      },
+      {
+        "headWidth": 186.943,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.908,
+        "baseline": 242
+      },
+      {
+        "headWidth": 197.098,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.638,
+        "baseline": 242
+      },
+      {
+        "headWidth": 193.822,
+        "baseline": 242
+      }
+    ]
+  },
+  "poke": {
+    "sha256": "043f48627b963d36cbeecc6ad4cd48b9143f0ca6361b2750e870220205c5629b",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "pat": {
+    "sha256": "9b89ad58e1c7fe7756e77e68f8bffb42beca1962b369d8fa22cc5d46eb8299b1",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.189,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.189,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.568,
+        "baseline": 242
+      },
+      {
+        "headWidth": 186.486,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.811,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.892,
+        "baseline": 242
+      },
+      {
+        "headWidth": 193.514,
+        "baseline": 242
+      },
+      {
+        "headWidth": 195.676,
+        "baseline": 242
+      }
+    ]
+  },
+  "stretch": {
+    "sha256": "a777197f074d4bb3691943f3461164356511bef7d080f9870b0b323920ccd9f7",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.111,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.334,
+        "baseline": 242
+      },
+      {
+        "headWidth": 186.558,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.889,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.556,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.444,
+        "baseline": 242
+      },
+      {
+        "headWidth": 195.441,
+        "baseline": 242
+      },
+      {
+        "headWidth": 195.441,
+        "baseline": 242
+      }
+    ]
+  },
+  "water": {
+    "sha256": "5af1cc93fb14c48ba34a894a5b548157144d0458dc008f5f7ef29bf56466ba3d",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.456,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.782,
+        "baseline": 242
+      }
+    ]
+  },
+  "lunch": {
+    "sha256": "d0a8841b50ece2da9ae66a2b5996061270664a6b20c8a3318ac2033b35d163cc",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "peek": {
+    "sha256": "20b0412e8d1085346a55580d373ad8e2b01c8144f67652f3b13b2f22a77f2390",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.97,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.745,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.872,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.184,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.691,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.128,
+        "baseline": 242
+      }
+    ]
+  },
+  "shh": {
+    "sha256": "3cf6dfb67e9c390dc27ac7e17727a4bac5fa6b17b2782b4594905c58ecfc025e",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.726,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.274,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.726,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.274,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.726,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.274,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.726,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.274,
+        "baseline": 242
+      }
+    ]
+  },
+  "stamp": {
+    "sha256": "6513c421f5670aa4aebc26ad1af7b7ea219f4453c1252fe54cc0857c8fdf2c22",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 187.278,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.822,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.822,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.544,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.633,
+        "baseline": 242
+      }
+    ]
+  },
+  "bored": {
+    "sha256": "35bd4516b7cafad08b282ce6f58255102fce33c4761b209b74f754b12d0109ef",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.736,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.264,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.736,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.736,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.736,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.793,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.793,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.264,
+        "baseline": 242
+      }
+    ]
+  },
+  "fall": {
+    "sha256": "b6f66a7a4009c615edd88392e58ea572940bec0ea68e2699d73c288815ba3f29",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 185.339,
+        "baseline": 220
+      },
+      {
+        "headWidth": 186.965,
+        "baseline": 220
+      },
+      {
+        "headWidth": 189.675,
+        "baseline": 220
+      },
+      {
+        "headWidth": 189.783,
+        "baseline": 220
+      },
+      {
+        "headWidth": 192.384,
+        "baseline": 220
+      },
+      {
+        "headWidth": 190.217,
+        "baseline": 220
+      },
+      {
+        "headWidth": 192.926,
+        "baseline": 220
+      },
+      {
+        "headWidth": 191.843,
+        "baseline": 220
+      }
+    ]
+  },
+  "look": {
+    "sha256": "504a37f2d49a0dd76deb523a6eeea61019cf4e98872ec2df210df135cf2aa8f4",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.741,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.259,
+        "baseline": 242
+      },
+      {
+        "headWidth": 192.851,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.778,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.222,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.741,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.814,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.741,
+        "baseline": 242
+      }
+    ]
+  },
+  "perch": {
+    "sha256": "30a37f95da1e8d0ed7775343894ec9d8572629f4f10333e701e7f48123be30e5",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.444,
+        "baseline": 250
+      },
+      {
+        "headWidth": 189.444,
+        "baseline": 250
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 250
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 250
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 250
+      },
+      {
+        "headWidth": 189.444,
+        "baseline": 250
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 250
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 250
+      }
+    ]
+  },
+  "sit": {
+    "sha256": "66fc33fac2f26c6f7a04c65bbdcc120351f7824bd68d3371ec30542ce9920da1",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.457,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.457,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.543,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "iced": {
+    "sha256": "494f878f51cf1db86c8131cc95559922bdea1f81e5d574650ac4a40a61523c57",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 189.448,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.448,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.89,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "suspicious": {
+    "sha256": "7503f14aa38039ee038a24afb9ac8ffd0bc12fb0022a3788e25aeb6626238bcf",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 187.853,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.39,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.927,
+        "baseline": 242
+      },
+      {
+        "headWidth": 192.147,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.537,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.537,
+        "baseline": 242
+      }
+    ]
+  },
+  "shock": {
+    "sha256": "521fc1541bb0ad5e3e45e7cba9e530080280411bf0f6249ca3cd2cd5ea894a2e",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.457,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "overtime": {
+    "sha256": "a363f6ba0d4743eb9db766ca942394e41218e9145d608eacc7ad9622cf896dac",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 187.877,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.408,
+        "baseline": 242
+      },
+      {
+        "headWidth": 186.285,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.531,
+        "baseline": 242
+      },
+      {
+        "headWidth": 191.592,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.531,
+        "baseline": 242
+      }
+    ]
+  },
+  "freed": {
+    "sha256": "48b48c359ac995e55150a78bd0deb9c717be96a3d4aed4e07e118b9206a9d10e",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.544,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.544,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.544,
+        "baseline": 242
+      },
+      {
+        "headWidth": 187.278,
+        "baseline": 242
+      },
+      {
+        "headWidth": 188.911,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.456,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "plan": {
+    "sha256": "685c7c910c2798ef04d4c74ed4b22cc94401f500c07b9522da884c5106a17f52",
+    "layout": "standard",
+    "frames": [
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.454,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 189.454,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      },
+      {
+        "headWidth": 190.0,
+        "baseline": 242
+      }
+    ]
+  },
+  "brief": {
+    "sha256": "1a98b3c58cd0265971117ab6fba7d57525dc51197d1eac27769be119e90bf01d",
+    "layout": "wide-prop",
+    "frames": [
+      {
+        "headWidth": 151.387,
+        "baseline": 242
+      },
+      {
+        "headWidth": 150.793,
+        "baseline": 242
+      },
+      {
+        "headWidth": 151.981,
+        "baseline": 242
+      },
+      {
+        "headWidth": 150.793,
+        "baseline": 242
+      },
+      {
+        "headWidth": 151.09,
+        "baseline": 242
+      },
+      {
+        "headWidth": 150.793,
+        "baseline": 242
+      },
+      {
+        "headWidth": 151.981,
+        "baseline": 242
+      },
+      {
+        "headWidth": 150.793,
+        "baseline": 242
+      }
+    ]
+  }
+}

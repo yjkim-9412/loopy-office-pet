@@ -1,15 +1,34 @@
-import {useState} from 'react';
+import {createContext,useContext,useEffect,useRef} from 'react';
+import {assetRoot,characterName,personaLabels} from '../app/character.cjs';
+import hachiwareMotions from '../assets/characters/hachiware/motions.json';
+
+export const CharacterContext=createContext<'loopy'|'hachiware'>('loopy');
+export function useCharacter(){
+  const theme=useContext(CharacterContext), settings={theme};
+  return {theme,name:characterName(settings),root:'../'+assetRoot(settings),personas:personaLabels(settings),
+    text:(loopy:string,hachiware:string)=>theme==='hachiware'?hachiware:loopy};
+}
 
 export function LoopyArt({art,name,sheet,frame=0,label,className=''}:{art:string[];name?:string;sheet:string;frame?:number;label:string;className?:string}){
-  if(name&&art.includes(name))return <img className={'art '+className} src={'../assets/ui/'+name+'.png'} alt={label}/>;
+  const character=useCharacter();
+  if(name&&art.includes(name))return <img className={'art '+className} src={character.root+'/ui/'+name+'.png'} alt={label}/>;
   return <Sprite sheet={sheet} frame={frame} label={label} className={className}/>;
 }
 export function Sprite({sheet,frame,label,className}:{sheet:string;frame:number;label:string;className:string}){
-  const [frames,setFrames]=useState(0);
-  const look=frames?{width:frames*100+'%',transform:`translateX(${-100*Math.min(frame,frames-1)/frames}%)`}:{visibility:'hidden' as const};
-  return <span className={'art sprite '+className} role="img" aria-label={label}>
-    <img src={'../assets/motions/'+sheet+'.png'} alt="" loading="lazy" style={look}
-      onLoad={e=>setFrames(Math.max(1,Math.round(e.currentTarget.naturalWidth/e.currentTarget.naturalHeight)))}/></span>;
+  const character=useCharacter(),canvas=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{
+    let active=true;const ctx=canvas.current?.getContext('2d');ctx?.clearRect(0,0,256,256);
+    const img=new Image();img.src=character.root+'/motions/'+sheet+'.png';
+    img.decode().then(()=>{
+      if(!active||!ctx)return;
+      const index=Math.max(0,Math.min(frame,7));
+      const rect=character.theme==='hachiware'?(hachiwareMotions as any)[sheet]?.rects[index]:null;
+      if(rect)ctx.drawImage(img,...rect.source as [number,number,number,number],...rect.dest as [number,number,number,number]);
+      else ctx.drawImage(img,index*256,0,256,256,0,0,256,256);
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[character.root,character.theme,sheet,frame]);
+  return <canvas ref={canvas} width={256} height={256} className={'art sprite '+className} role="img" aria-label={label}/>;
 }
 export function Check({done,label,onClick}:{done:boolean;label:string;onClick:()=>void}){
   return <button type="button" className="check" aria-pressed={done} aria-label={label} onClick={onClick}>

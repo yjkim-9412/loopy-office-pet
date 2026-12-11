@@ -68,7 +68,7 @@ function talkBubble(b){
   if(b.preview?.length)parts.push(el('ul',{class:'preview'},b.preview.map(t=>el('li',{},t))));
   if(b.todos?.length)parts.push(el('ul',{class:'todos'},b.todos.map(t=>el('li',{},
     el('button',{type:'button',class:'todo','aria-pressed':String(t.done),onclick:()=>reply('toggle',t.id)},
-      el('span',{class:'stamp','aria-hidden':'true'},t.done?'뤂':''),el('span',{class:'title'},t.title))))));
+      el('span',{class:'stamp','aria-hidden':'true'},t.done?(pose.theme==='hachiware'?'✓':'뤂'):''),el('span',{class:'title'},t.title))))));
   if(b.input){
     const input=el('input',{type:'text',maxlength:b.input.max,placeholder:b.input.placeholder,'aria-label':b.input.placeholder,autocomplete:'off'});
     parts.push(el('form',{class:'ask',onsubmit:e=>{e.preventDefault();reply(b.input.id,input.value);}},
@@ -83,13 +83,13 @@ function talkBubble(b){
   if(focus)setTimeout(()=>focus.focus(),60);
 }
 function renderBubble(){
-  const key=JSON.stringify([pose.line,pose.bubble]);
+  const key=JSON.stringify([pose.theme,pose.line,pose.bubble]);
   if(key===bubbleKey)return;
   bubbleKey=key;
   const b=pose.bubble;
   bubble.className=b?'talk':'';
   bubble.setAttribute('role',b?'group':'status');
-  if(b)bubble.setAttribute('aria-label','루피 말풍선');else bubble.removeAttribute('aria-label');
+  if(b)bubble.setAttribute('aria-label',(pose.theme==='hachiware'?'하치와레':'루피')+' 말풍선');else bubble.removeAttribute('aria-label');
   bubble.hidden=!b&&!pose.line;
   if(b)talkBubble(b);else bubble.textContent=pose.line;
   fit();
@@ -109,7 +109,13 @@ function fit(){
 }
 window.office.onPose(next=>{
   pose=next;
+  const theme=next.theme==='hachiware'?'hachiware':'loopy';
+  const changed=document.documentElement.dataset.theme!==theme;
+  document.documentElement.dataset.theme=theme;
+  const name=theme==='hachiware'?'하치와레':'루피';
+  document.title=name;canvas.setAttribute('aria-label',name+' 부르기');
   renderBubble();
+  if(changed)fit();
   leave.textContent=pose.badge||'';
   leave.hidden=!pose.badge||!bubble.hidden;
   sprite.setPose(next);

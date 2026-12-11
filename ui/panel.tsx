@@ -1,9 +1,10 @@
 import {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import {characterName,personaLabels} from '../app/character.cjs';
 import {callName,say} from '../app/voice.cjs';
-import {CHAT_LABELS,PERSONA_LABELS} from '../app/talk.cjs';
+import {CHAT_LABELS} from '../app/talk.cjs';
 import {visibleTodos,carriedTodos} from '../app/todos.cjs';
-import {LoopyArt,Check,Segmented,Switch,Days} from './parts';
+import {CharacterContext,useCharacter,LoopyArt,Check,Segmented,Switch,Days} from './parts';
 import {Routines,type Routine} from './routines';
 import {Buddies,type Buddy} from './buddies';
 import {UpdateButton,UpdateGuide,type Update} from './update';
@@ -11,7 +12,7 @@ import {Report} from './report';
 import {greetingFor} from '../app/greeting.cjs';
 type Persona='janmang'|'dadeong'|'calm';
 type Chattiness='quiet'|'normal'|'chatty';
-type Settings={start:string;end:string;days:number[];reminders:boolean;systemNotifications:boolean;edgePlay:boolean;roam:boolean;workAware:boolean;
+type Settings={theme:'loopy'|'hachiware';start:string;end:string;days:number[];reminders:boolean;systemNotifications:boolean;edgePlay:boolean;roam:boolean;workAware:boolean;
   nickname:string;call:'nim'|'ssi'|'a';persona:Persona;chattiness:Chattiness;lunch:boolean;lunchStart:string;lunchEnd:string;
   focus:boolean;focusStart:string;focusEnd:string;wrapMinutes:number;corner:'br'|'bl'|'tr'|'tl';reportAuto:boolean;planTomorrow:boolean;leaveBadge:boolean;onTop:boolean};
 type Todo={id:string;title:string;day:string;done:boolean;doneDay:string|null;focus?:boolean};
@@ -30,6 +31,7 @@ function greeting(state:State){
 }
 
 function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
+  const c=useCharacter();
   const [text,setText]=useState('');
   const list=visibleTodos(state.todos,state.today) as Todo[];
   const focus=list.find(t=>t.focus);
@@ -41,7 +43,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
   const chat=CHAT_LABELS[state.settings.chattiness];
   return <section className="today">
     {carry.length>0&&state.carryDismissed!==state.today&&<div className="card carry">
-      <div className="card-head"><strong>어제 남은 일 {carry.length}개가 있뤂</strong>
+      <div className="card-head"><strong>{c.text(`어제 남은 일 ${carry.length}개가 있뤂`,`어제 남은 일이 ${carry.length}개 있어!`)}</strong>
         <span>{carry.slice(0,2).map(t=>t.title).join(' · ')}{carry.length>2?' 외':''}</span></div>
       <div className="row"><button className="primary" onClick={()=>run('carry')}>오늘로 가져오기</button>
         <button className="secondary" onClick={()=>run('keepCarry')}>그대로 둘게</button></div></div>}
@@ -49,9 +51,9 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
     {list.length>0&&<div className="card stamps">
       <div className="card-head"><strong>오늘의 도장판</strong><span className="count">{done} / {list.length}</span></div>
       <div className="stamp-row" aria-hidden="true">{list.slice(0,12).map((t,i)=><span key={t.id} className={i<done?'stamp on':'stamp'}>
-        {i<done&&(stampArt?<img src="../assets/ui/stamp-loopy.png" alt=""/>:'뤂')}</span>)}
+        {i<done&&(stampArt?<img src={c.root+'/ui/stamp-loopy.png'} alt=""/>:c.text('뤂','✓'))}</span>)}
         {list.length>12&&<span className="more">+{list.length-12}</span>}</div>
-      <p>{left?`${left}개만 더 하면 오늘 도장판 완성이뤂!`:'도장판 완성! 오늘 정말 잘했뤂!'}</p></div>}
+      <p>{left?c.text(`${left}개만 더 하면 오늘 도장판 완성이뤂!`,`${left}개 더 하면 도장이 다 모이겠네!`):say('stampDone',state.settings)}</p></div>}
 
     {focus&&<div className="card focus">
       <svg className="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
@@ -59,13 +61,13 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
       <Check done={focus.done} label={focus.done?focus.title+' 완료 취소':focus.title+' 완료'} onClick={()=>run('toggle',focus.id)}/></div>}
 
     <form className="add" onSubmit={async e=>{e.preventDefault();if(text.trim()&&await run('add',text))setText('');}}>
-      <input aria-label="새 할 일" maxLength={160} placeholder="새로운 할 일을 적어 줘뤂" value={text} onChange={e=>setText(e.target.value)}/>
+      <input aria-label="새 할 일" maxLength={160} placeholder={c.text('새로운 할 일을 적어 줘뤂','새로 할 일을 알려 줘!')} value={text} onChange={e=>setText(e.target.value)}/>
       <button className="primary" disabled={!text.trim()}>적기</button></form>
 
     {!list.length&&<div className="empty">
-      <LoopyArt art={state.art} name="empty-notebook" sheet="todo" frame={0} label="수첩을 든 루피" className="empty-art"/>
+      <LoopyArt art={state.art} name="empty-notebook" sheet="todo" frame={0} label={'수첩을 든 '+c.name} className="empty-art"/>
       <p className="say">{say('startEmpty',state.settings)}</p>
-      <small>화면의 루피를 눌러서 말풍선으로 적어도 돼요.</small></div>}
+      <small>화면의 {c.name}를 눌러서 말풍선으로 적어도 돼요.</small></div>}
 
     <ul className="todos">{rows.map(t=><li key={t.id}>
       <Check done={t.done} label={t.done?t.title+' 완료 취소':t.title+' 완료'} onClick={()=>run('toggle',t.id)}/>
@@ -83,6 +85,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
 }
 
 function SettingsForm({state,run}:{state:State;run:Run}){
+  const c=useCharacter();
   const [draft,setDraft]=useState<Settings>(state.settings);
   // These three can also be switched from the tray or Loopy's menu, so the draft follows them.
   useEffect(()=>{setDraft(d=>({...d,roam:state.settings.roam}));},[state.settings.roam]);
@@ -91,13 +94,29 @@ function SettingsForm({state,run}:{state:State;run:Run}){
   const [saved,setSaved]=useState(false);
   function change<K extends keyof Settings>(key:K,v:Settings[K]){setDraft({...draft,[key]:v});setSaved(false);}
   const name=draft.nickname.trim()||'말랑';
+  useEffect(()=>{
+    document.documentElement.dataset.theme=draft.theme||'loopy';
+    return ()=>{document.documentElement.dataset.theme=state.settings.theme||'loopy';};
+  },[draft.theme,state.settings.theme]);
   const calls:[Settings['call'],string][]=[['nim',callName(name,'nim')],['ssi',callName(name,'ssi')],['a',callName(name,'a')]];
   return <section className="settings"><form onSubmit={async e=>{e.preventDefault();setSaved(await run('settings',draft));}}>
+    <fieldset className="card theme-picker">
+      <legend>캐릭터 테마</legend>
+      <div className="theme-options">
+        {([['loopy','루피','분홍빛의 포근한 수첩'],['hachiware','하치와레','하늘빛의 산뜻한 수첩']] as const).map(([id,label,detail])=>
+          <label className={'theme-option theme-'+id} key={id}>
+            <input type="radio" name="theme" value={id} checked={(draft.theme||'loopy')===id} onChange={()=>change('theme',id)}/>
+            <span className="theme-swatches" aria-hidden="true"><i/><i/><i/></span>
+            <strong>{label}</strong><small>{detail}</small>
+          </label>)}
+      </div>
+      <small className="hint">색상과 말투를 미리 보고, 저장하면 캐릭터·분신·수첩에 함께 적용해요.</small>
+    </fieldset>
     <div className="card">
-      <h2>루피와 나</h2>
+      <h2>{characterName(draft)}와 나</h2>
       <label className="field">부르는 이름<input maxLength={12} placeholder="이름이나 별명" value={draft.nickname} onChange={e=>change('nickname',e.target.value)}/></label>
       <Segmented label="부르는 방식" value={draft.call} options={calls} onChange={v=>change('call',v)}/>
-      <Segmented label="말투" value={draft.persona} options={[['janmang','잔망'],['dadeong','다정'],['calm','차분']]} onChange={v=>change('persona',v)}/>
+      <Segmented label="말투" value={draft.persona} options={draft.theme==='hachiware'?[['janmang','씩씩하게'],['dadeong','다정하게'],['calm','조용하게']]:[['janmang','잔망'],['dadeong','다정'],['calm','차분']]} onChange={v=>change('persona',v)}/>
       <p className="preview-bubble">{say('menu',draft)}</p>
       <Segmented label="수다 레벨" value={draft.chattiness} options={Object.entries(CHAT_LABELS) as [Chattiness,string][]} onChange={v=>change('chattiness',v)}/>
       <small className="hint">{{quiet:'출퇴근 인사와 아침·퇴근 확인만 해요.',normal:'두 시간에 한 번 모션을 바꾸고 한마디 해요.',chatty:'매 정각마다 한마디 해요.'}[draft.chattiness]}</small>
@@ -117,45 +136,46 @@ function SettingsForm({state,run}:{state:State;run:Run}){
         <label className="field">집중 끝<input required type="time" value={draft.focusEnd} onChange={e=>change('focusEnd',e.target.value)}/></label></div>}
     </div>
     <div className="card">
-      <h2>루피의 행동</h2>
+      <h2>{characterName(draft)}의 행동</h2>
       <Switch label="출근 · 업무 정리 · 퇴근 말풍선" checked={draft.reminders} onChange={v=>change('reminders',v)}/>
       <Switch label="말풍선과 함께 시스템 알림 받기" checked={draft.systemNotifications} onChange={v=>change('systemNotifications',v)}/>
       <Switch label="화면을 자유롭게 산책하기" hint="쉬다가 걷다가, 공중에 두면 바닥으로 폴짝 내려와요" checked={draft.roam} onChange={v=>change('roam',v)}/>
       <Switch label="다른 창 위에 항상 띄우기" hint="ERP나 다른 프로그램 창에 가려지지 않아요. 끄면 쓰는 창 뒤로 비켜 있다가, 말을 걸 때와 올라탄 창 위에서만 앞으로 나와요"
         checked={draft.onTop} onChange={v=>change('onTop',v)}/>
       <Switch label="퇴근 전에 내일 할 일 묻고 아침에 브리핑" hint="마무리 알림 뒤에 내일 할 일을 묻고, 다음 날 출근하면 오늘 할 일을 알려 줘요" checked={draft.planTomorrow} onChange={v=>change('planTomorrow',v)}/>
-      <Switch label="퇴근까지 남은 시간 항상 보기" hint="근무 시간에 루피 머리 위에 '퇴근까지 2시간 15분'처럼 작게 띄워 둬요" checked={draft.leaveBadge} onChange={v=>change('leaveBadge',v)}/>
+      <Switch label="퇴근까지 남은 시간 항상 보기" hint={`근무 시간에 ${characterName(draft)} 머리 위에 '퇴근까지 2시간 15분'처럼 작게 띄워 둬요`} checked={draft.leaveBadge} onChange={v=>change('leaveBadge',v)}/>
       <Switch label="퇴근할 때 리포트 자동으로 열기" hint="오늘 해낸 일과 이번 주 도장판을 보여 줘요" checked={draft.reportAuto} onChange={v=>change('reportAuto',v)}/>
-      <fieldset className="field"><legend>루피 기본 자리</legend><div className="corners">
+      <fieldset className="field"><legend>{characterName(draft)} 기본 자리</legend><div className="corners">
         {([['tl','왼쪽 위'],['tr','오른쪽 위'],['bl','왼쪽 아래'],['br','오른쪽 아래']] as [Settings['corner'],string][]).map(([v,text])=>
           <button key={v} type="button" aria-pressed={draft.corner===v} onClick={()=>change('corner',v)}><span className={'corner-dot '+v} aria-hidden="true"/>{text}</button>)}
-      </div><small className="hint">바꾸면 루피가 그 자리로 가요. 산책을 끄면 그 자리에 머물러요.</small></fieldset>
+      </div><small className="hint">바꾸면 {characterName(draft)}가 그 자리로 가요. 산책을 끄면 그 자리에 머물러요.</small></fieldset>
     </div>
     <details className="card advanced"><summary>상세 설정</summary>
       <Switch label="탐색기 · 엑셀 같은 창 위에 올라타서 놀기" hint="맨 앞에 띄운 파일 탐색기 · 엑셀 · 워드 · 파워포인트 · 한글 창(Mac은 Finder · 엑셀 · 워드 · 파워포인트) 윗변을 따라 걸어 다녀요"
         checked={draft.edgePlay} onChange={v=>change('edgePlay',v)}/>
       <Switch label="엑셀 · 구글 문서 같은 업무 앱 알아보기" hint="오래 붙잡고 있으면 가끔 지루함을 표현해요. 창 제목은 키워드만 확인하고 저장하지 않아요" checked={draft.workAware} onChange={v=>change('workAware',v)}/>
     </details>
-    <button className="primary save" type="submit">{saved?'저장했뤂!':'설정 저장'}</button></form>
+    <button className="primary save" type="submit">{saved?c.text('저장했뤂!','저장했어!'):'설정 저장'}</button></form>
     <Buddies buddies={state.buddies||[]} max={state.maxBuddies} motions={state.motions} buddyMotions={state.buddyMotions||[]}
       now={state.buddyNow||{}} run={run}/>
     <UpdateGuide update={state.update} run={run}/>
     <div className="card">
       <h2>시작 프로그램</h2>
-      <Switch label="로그인할 때 루피 실행" checked={state.login} disabled={!state.packaged} onChange={v=>run('login',v)}/>
+      <Switch label={'로그인할 때 '+c.name+' 실행'} checked={state.login} disabled={!state.packaged} onChange={v=>run('login',v)}/>
       {!state.packaged&&<small className="hint">설치한 앱에서 켤 수 있어요.</small>}{state.autoError&&<small className="hint">{state.autoError}</small>}
-      <button type="button" className="secondary intro" onClick={()=>run('intro')}>루피에게 다시 소개하기</button>
+      <button type="button" className="secondary intro" onClick={()=>run('intro')}>{c.name}에게 다시 소개하기</button>
     </div>
     <div className="card">
       <h2>저작권</h2>
       <small className="hint">© 2026 yjkim-9412. All rights reserved.</small>
-      <small className="hint">루피·잔망루피 캐릭터의 저작권과 상표권은 권리자(아이코닉스 등)에게 있어요. 이 앱은 비상업용 팬 제작물이라 판매하거나 상업적으로 쓰지 않고, 이 저장소의 GitHub Releases에서만 배포해요.</small>
+      <small className="hint">루피·잔망루피 캐릭터의 저작권과 상표권은 권리자(아이코닉스 등)에게 있어요. 치이카와·하치와레 캐릭터의 권리는 나가노 등 각 권리자에게 있어요. 이 앱은 비상업용 팬 제작물이라 판매하거나 상업적으로 쓰지 않고, 이 저장소의 GitHub Releases에서만 배포해요.</small>
+      <small className="hint">치이카와·하치와레: ©ナガノ／ちいかわ製作委員会. 권리자와 관계없는 비공식 팬 제작물이에요.</small>
     </div></section>;
 }
 
 function Profile({state}:{state:State}){
   const s=state.settings, who=callName(s.nickname,s.call);
-  const name=PERSONA_LABELS[s.persona];
+  const name=s.theme==='hachiware'?characterName(s)+' · '+personaLabels(s)[s.persona]:personaLabels(s)[s.persona];
   return <div className="card profile">
     <LoopyArt art={state.art} name={'persona-'+s.persona} sheet="wave" label={name} className="profile-art"/>
     <div><h2>{who?`${who}의 ${name}`:name}</h2><p className="preview-bubble">{say('menu',s)}</p></div>
@@ -166,6 +186,7 @@ function Office(){
   const [state,setState]=useState<State|null>(null),[page,setPage]=useState('오늘'),[error,setError]=useState('');
   const [guide,setGuide]=useState(false);
   useEffect(()=>{const off=window.office.subscribe(setState);window.office.read().then(setState).catch(e=>setError(e.message));return off;},[]);
+  useEffect(()=>{document.documentElement.dataset.theme=state?.settings.theme||'loopy';document.title=characterName(state?.settings)+'의 업무 수첩';},[state?.settings.theme]);
   useEffect(()=>window.office.onPage?.(next=>{if(next==='update'){setGuide(true);return;}setPage(next==='report'?'리포트':next);setError('');}),[]);
   async function run(a:string,v?:unknown){
     try{setError('');setState(await window.office.command(a,v));return true;}
@@ -174,10 +195,10 @@ function Office(){
   if(!state)return <p role="status">{error||'업무 수첩 여는 중…'}</p>;
   const stamp=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(new Date(state.today+'T12:00:00'));
   const hello=greeting(state);
-  return <><header><div><p className="date">{stamp}</p><h1>{hello.text}</h1>
+  return <CharacterContext.Provider value={state.settings.theme||'loopy'}><header><div><p className="date">{stamp}</p><h1>{hello.text}</h1>
     <UpdateButton update={state.update} onOpen={()=>setGuide(true)}/></div>
-    <LoopyArt art={state.art} sheet={hello.sheet} label="루피" className="hello"/></header>
-    <nav aria-label="업무 수첩">{['오늘','내 루틴','나만의 루피'].map(item=><button key={item} aria-current={page===item?'page':undefined} onClick={()=>{setPage(item);setError('');}}>{item}</button>)}</nav>
+    <LoopyArt art={state.art} sheet={hello.sheet} label={characterName(state.settings)} className="hello"/></header>
+    <nav aria-label="업무 수첩">{['오늘','내 루틴','나만의 루피'].map(item=><button key={item} aria-current={page===item?'page':undefined} onClick={()=>{setPage(item);setError('');}}>{item==='나만의 루피'?'나만의 '+characterName(state.settings):item}</button>)}</nav>
     {error&&<p className="error" role="alert">{error}</p>}
     {guide&&<UpdateGuide update={state.update} run={run} onClose={()=>setGuide(false)}/>}
     {page==='오늘'&&<Today state={state} run={run} onReport={()=>setPage('리포트')}/>}
@@ -189,6 +210,6 @@ function Office(){
       <SettingsForm state={state} run={run}/>
       <details className="card motions"><summary>모션 미리보기</summary><div className="gallery">{Object.entries(state.motions).map(([id,label])=>
         <button key={id} onClick={()=>run('preview',id)}><LoopyArt art={[]} sheet={id} label="" className="thumb"/>{label}</button>)}</div></details>
-    </section>}</>;
+    </section>}</CharacterContext.Provider>;
 }
 createRoot(document.getElementById('root')!).render(<Office/>);

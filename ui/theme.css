@@ -1,0 +1,81 @@
+/* Existing Loopy colors are the default, including for saved settings without a theme. */
+:root {
+  color-scheme: light;
+  --display: Jua, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --ink: #3e1f33;
+  --accent: #6b2a4c;
+  --selected-fill: #f6a9bf;
+  --accent-soft: #fddde7;
+  --canvas: #fff8f3;
+  --border: #f3d3de;
+  --control-border: #f1c6d4;
+  --muted: #6b5562;
+  --honey: #f28a3a;
+  --focus-ring: #7755a0;
+  --well: #f8e4ea;
+  --warm-soft: #fff1e6;
+  --warm-line: #f5b98a;
+  --warm-ink: #6b4a3a;
+  --mark-border: #d9a3b6;
+  --selected-border: #e58fae;
+  --text-secondary: #5a3d4e;
+  --honey-line: #c9651d;
+  --divider: #f1d6df;
+  --check-hint: #e9b8c8;
+  --completed: #7a6170;
+  --tag-fill: #ffe3cc;
+  --warm-fill: #ffd2ad;
+  --error-bg: #ffe5de;
+  --error-ink: #8a2921;
+  --bubble-border: #e7afc2;
+  --switch-track: #e6d3da;
+  --warm-link: #b4561a;
+  --indicator: #e0779b;
+  --notification: #e0477b;
+  --preview-fill: #fff4f7;
+  --surface: #fff;
+  --accent-shadow: #3e1f33;
+  --accent-hover: #57213e;
+  --sky: #f6a9bf;
+  --cheek: #f6a9bf;
+}
+
+/* Hachiware: sky blue cap, warm paper, brown linework and small cheek accents. */
+:root[data-theme="hachiware"] {
+  --ink: #49352d;
+  --text-secondary: #63564d;
+  --muted: #72665c;
+  --completed: #72665c;
+  --canvas: #fbf8f1;
+  --surface: #fffefa;
+  --accent: #356485;
+  --accent-hover: #294f6c;
+  --accent-shadow: #274860;
+  --sky: #8ebbd7;
+  --accent-soft: #e9f3f9;
+  --well: #e5eff5;
+  --selected-fill: #c8e2f2;
+  --border: #ccdee8;
+  --control-border: #7795a7;
+  --mark-border: #7795a7;
+  --bubble-border: #8aafc6;
+  --selected-border: #5f8da9;
+  --check-hint: #5f8da9;
+  --divider: #e0e9ed;
+  --switch-track: #d0d9dd;
+  --focus-ring: #295e83;
+  --cheek: #f5b7c5;
+  --honey: #edbd67;
+  --honey-line: #a16a21;
+  --warm-soft: #fff2d8;
+  --warm-line: #d4ac65;
+  --warm-ink: #765019;
+  --warm-link: #765019;
+  --warm-fill: #f2d496;
+  --tag-fill: #fff2d8;
+  --error-bg: #fff0eb;
+  --error-ink: #8e3e32;
+  --indicator: #356485;
+  --notification: #356485;
+  --preview-fill: #e9f3f9;
+}

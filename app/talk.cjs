@@ -1,4 +1,5 @@
 const {CALLS,PERSONAS,callName,duration,say}=require('./voice.cjs');
+const {personaLabels}=require('./character.cjs');
 const {CHATTINESS,TIME,at,nextWorkDay,shift}=require('./routine.cjs');
 const {visibleTodos,pendingTodos,plannedFor}=require('./todos.cjs');
 const {routineLine}=require('./routines.cjs');
@@ -57,7 +58,7 @@ function onboardView(talk,s) {
       times:{id:'lunch',start:s.lunchStart,end:s.lunchEnd,labels:['시작','끝'],submit:'알려 줘'},
       choices:[choice('nolunch','점심 알림은 괜찮아','ghost')]};
     case 'persona': return {motion:'wave',progress,line:line('askPersona'),
-      choices:PERSONAS.map(p=>choice('persona',PERSONA_LABELS[p],'secondary',p))};
+      choices:PERSONAS.map(p=>choice('persona',personaLabels(s)[p],'secondary',p))};
     default: return {motion:'idle',progress,line:line('askChat'),
       choices:CHATTINESS.map(c=>choice('chat',CHAT_LABELS[c],'secondary',c))};
   }

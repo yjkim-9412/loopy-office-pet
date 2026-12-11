@@ -1,5 +1,23 @@
 const CALLS=['nim','ssi','a'];
 const PERSONAS=['janmang','dadeong','calm'];
+const hachiware=require('./hachiware-voice.json');
+const {characterId}=require('./character.cjs');
+const isHachiware=s=>characterId(s)==='hachiware';
+const template=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??''));
+function hachiwareLine(key,settings,n){
+  let raw=hachiware.overrides[settings.persona]?.[key]??hachiware.base[key];
+  if(raw===undefined)throw Error('Unknown line: '+key);
+  if(Array.isArray(raw))raw=raw[Math.abs(n??0)%raw.length];
+  const values={n:n??0,hours:n??0,minutes:n??0,duration:duration(n??0),end:n,title:n,version:n,...(n&&typeof n==='object'?n:{})};
+  if(key==='planDone'&&!n)raw=hachiware.branches.planDone_zero;
+  if(key==='wrapLeft'&&!n)raw=hachiware.branches.wrapLeft_zero;
+  if(key==='leftNow'&&n<=10)raw=hachiware.branches.leftNow_under_10_minutes;
+  if(key==='brief'){
+    if(!values.list)raw=hachiware.branches.brief_empty;
+    if(values.routines)raw+=hachiware.branches.brief_routines_suffix;
+  }
+  return template(raw,values);
+}
 function hasFinal(word){
   const c=word.charCodeAt(word.length-1);
   return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0;
@@ -369,18 +387,20 @@ const idleTalk={
   }
 };
 function idleLine(motion,settings={},n=0,named=false){
-  const set=idleTalk[settings.persona]||idleTalk.janmang;
-  const list=set[motion]||idleTalk.janmang[motion]||set.look;
+  const set=isHachiware(settings)?hachiware.idleByMotion:idleTalk[settings.persona]||idleTalk.janmang;
+  const list=set[motion]||(!isHachiware(settings)&&idleTalk.janmang[motion])||set.look;
   const text=list[Math.abs(n)%list.length];
   const who=named?callName(settings.nickname,settings.call):'';
   return who?`${who}, ${text}`:text;
 }
 function boredLine(app,settings={},n=0){
+  if(isHachiware(settings))return hachiware.workApp[app]||'잠깐 눈을 쉬게 할까?';
   const set=boredom[settings.persona]||boredom.janmang;
   const list=typeof set==='function'?set(APP_NAMES[app]):(set[app]||boredom.janmang[app]);
   return list[Math.abs(n)%list.length];
 }
 function longWorkLine(app,settings={},minutes){
+  if(isHachiware(settings))return template(hachiware.longWork,{app:APP_NAMES[app]||'업무',minutes});
   return (longWork[settings.persona]||longWork.janmang)(APP_NAMES[app],minutes);
 }
 const named=new Set(['planAsk','brief','otAsk','otDone','startEmpty','startReady','wrapLeft','wrapDone','leave','lunchStart','menu','askHours','greet',
@@ -390,7 +410,7 @@ const lineKeys=Object.keys(janmang);
 function say(key,settings={},n){
   const raw=(sets[settings.persona]||janmang)[key]??janmang[key];
   if(raw===undefined)throw Error('Unknown line: '+key);
-  const text=typeof raw==='function'?raw(n):Array.isArray(raw)?raw[Math.abs(n??0)%raw.length]:raw;
+  const text=isHachiware(settings)?hachiwareLine(key,settings,n):typeof raw==='function'?raw(n):Array.isArray(raw)?raw[Math.abs(n??0)%raw.length]:raw;
   const who=named.has(key)?callName(settings.nickname,settings.call):'';
   return who?`${who}, ${text}`:text;
 }
