@@ -43,7 +43,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
   const chat=CHAT_LABELS[state.settings.chattiness];
   return <section className="today">
     {carry.length>0&&state.carryDismissed!==state.today&&<div className="card carry">
-      <div className="card-head"><strong>{c.text(`어제 남은 일 ${carry.length}개가 있뤂`,`어제 남은 일이 ${carry.length}개 있어!`)}</strong>
+      <div className="card-head"><strong>{c.text(`어제 남은 일 ${carry.length}개가 있뤂`,`있어, 어제 남은 일 ${carry.length}개!`)}</strong>
         <span>{carry.slice(0,2).map(t=>t.title).join(' · ')}{carry.length>2?' 외':''}</span></div>
       <div className="row"><button className="primary" onClick={()=>run('carry')}>오늘로 가져오기</button>
         <button className="secondary" onClick={()=>run('keepCarry')}>그대로 둘게</button></div></div>}
@@ -53,7 +53,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
       <div className="stamp-row" aria-hidden="true">{list.slice(0,12).map((t,i)=><span key={t.id} className={i<done?'stamp on':'stamp'}>
         {i<done&&(stampArt?<img src={c.root+'/ui/stamp-loopy.png'} alt=""/>:c.text('뤂','✓'))}</span>)}
         {list.length>12&&<span className="more">+{list.length-12}</span>}</div>
-      <p>{left?c.text(`${left}개만 더 하면 오늘 도장판 완성이뤂!`,`${left}개 더 하면 도장이 다 모이겠네!`):say('stampDone',state.settings)}</p></div>}
+      <p>{left?c.text(`${left}개만 더 하면 오늘 도장판 완성이뤂!`,`${left}개 더 하면 다 모인다, 도장!`):say('stampDone',state.settings)}</p></div>}
 
     {focus&&<div className="card focus">
       <svg className="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
@@ -61,7 +61,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
       <Check done={focus.done} label={focus.done?focus.title+' 완료 취소':focus.title+' 완료'} onClick={()=>run('toggle',focus.id)}/></div>}
 
     <form className="add" onSubmit={async e=>{e.preventDefault();if(text.trim()&&await run('add',text))setText('');}}>
-      <input aria-label="새 할 일" maxLength={160} placeholder={c.text('새로운 할 일을 적어 줘뤂','새로 할 일을 알려 줘!')} value={text} onChange={e=>setText(e.target.value)}/>
+      <input aria-label="새 할 일" maxLength={160} placeholder={c.text('새로운 할 일을 적어 줘뤂','알려 줘, 새로 할 일!')} value={text} onChange={e=>setText(e.target.value)}/>
       <button className="primary" disabled={!text.trim()}>적기</button></form>
 
     {!list.length&&<div className="empty">
@@ -155,7 +155,7 @@ function SettingsForm({state,run}:{state:State;run:Run}){
         checked={draft.edgePlay} onChange={v=>change('edgePlay',v)}/>
       <Switch label="엑셀 · 구글 문서 같은 업무 앱 알아보기" hint="오래 붙잡고 있으면 가끔 지루함을 표현해요. 창 제목은 키워드만 확인하고 저장하지 않아요" checked={draft.workAware} onChange={v=>change('workAware',v)}/>
     </details>
-    <button className="primary save" type="submit">{saved?c.text('저장했뤂!','저장했어!'):'설정 저장'}</button></form>
+    <button className="primary save" type="submit">{saved?c.text('저장했뤂!','됐다, 저장!'):'설정 저장'}</button></form>
     <Buddies buddies={state.buddies||[]} max={state.maxBuddies} motions={state.motions} buddyMotions={state.buddyMotions||[]}
       now={state.buddyNow||{}} run={run}/>
     <UpdateGuide update={state.update} run={run}/>

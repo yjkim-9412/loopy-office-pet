@@ -36,7 +36,7 @@ export function Routines({routines,motions,routineMotions,nickname,call,run}:Pro
     </div>
 
     {routines.length===0&&<div className="card presets">
-      <strong>{c.text('이런 루틴은 어때뤂?','이런 루틴부터 같이 해 볼까?')}</strong>
+      <strong>{c.text('이런 루틴은 어때뤂?','해 볼래? 이런 루틴부터!')}</strong>
       <div className="row wrap">{PRESETS.filter(p=>motions[p.motion]).map(p=>
         <button key={p.title} type="button" className="secondary small" onClick={()=>run('routineAdd',{...p,on:true})}>{p.title} 추가</button>)}</div>
     </div>}

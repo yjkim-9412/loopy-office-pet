@@ -15,6 +15,7 @@
 | [qa-report.md](qa-report.md) | 304프레임·정지 9종 전수 검수, 수정 대상과 적용 전 미검증 항목 |
 | [frame-review.csv](frame-review.csv) | 313행 개별 판정 및 원본 SHA-256 |
 | [theme-and-voice.md](theme-and-voice.md) | 루피/하치와레 화면 테마 선택과 캐릭터별 말투 기획 |
+| [personality.md](personality.md) | 자료 조사로 정리한 하치와레 성격 축·말버릇과 대사에 반영한 규칙 |
 | [voice-draft.json](voice-draft.json) | 기존 97개 상황 키에 대응하는 하치와레 대사 초안 |
 
 **캐릭터 연결 완료.** 설정의 ‘캐릭터 테마’에서 루피/하치와레를 저장하면 메인 펫·분신·수첩 그림·말투·트레이·창 제목이 함께 바뀐다. 기본값과 기존 데이터는 루피로 유지한다. 하치와레 38모션, UI 7종, 브랜드 원본 2종을 `assets/characters/hachiware/`에 가져왔다. [연결 및 검증 보고서](integration.md).

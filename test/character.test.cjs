@@ -23,10 +23,18 @@ test('하치와레 97개 대사·세 말투·대기·업무 문구에 루피 대
   assert.match(say('menu',{...settings,nickname:'민수',call:'a'}),/^민수야, /);
 });
 
+test('하치와레 말투별 대사는 실제 상황 키만 덮고, 조용하게와 세 말투 공통 분기는 느낌표 없이 말함',()=>{
+  for(const [persona,lines] of Object.entries(draft.overrides)){
+    assert.ok(PERSONAS.includes(persona),persona);
+    for(const key of Object.keys(lines))assert.ok(lineKeys.includes(key),`${persona}.${key}`);
+  }
+  for(const line of [...Object.values(draft.overrides.calm).flat(),...Object.values(draft.branches)])assert.doesNotMatch(line,/!/);
+});
+
 test('하치와레의 0개·빈 브리핑·시간·버전은 실제 값과 조건에 맞게 표시',()=>{
   assert.equal(say('planDone',settings,0),'내일 아침에 같이 정하자.');
   assert.doesNotMatch(say('wrapLeft',settings,0),/0개/);
-  assert.equal(say('brief',settings,{list:'',routines:2}),'오늘 할 일을 같이 정해 볼까? 루틴 2개도 있어.');
+  assert.equal(say('brief',settings,{list:'',routines:2}),'같이 정해 볼까? 오늘 할 일. 루틴 2개도 있어.');
   assert.match(say('brief',settings,{list:'자료 정리',routines:0}),/자료 정리/);
   assert.doesNotMatch(say('brief',settings,{list:'자료 정리',routines:0}),/루틴/);
   assert.match(say('leftNow',settings,125),/2시간 5분/);
