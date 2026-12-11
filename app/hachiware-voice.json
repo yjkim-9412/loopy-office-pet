@@ -3,11 +3,6 @@
   "status": "runtime",
   "character": "hachiware",
   "language": "ko",
-  "personaLabels": {
-    "janmang": "씩씩하게",
-    "dadeong": "다정하게",
-    "calm": "조용하게"
-  },
   "base": {
     "startEmpty": "적어 볼까? 오늘 할 일! 한 줄이면 충분해.",
     "startReady": "준비됐다, 오늘 할 일! 하나씩 해 보자.",

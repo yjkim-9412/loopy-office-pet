@@ -1,5 +1,6 @@
 const {CALLS,PERSONAS,say}=require('./voice.cjs');
 const {pendingTodos}=require('./todos.cjs');
+const {CHARACTERS}=require('./character.cjs');
 const CHATTINESS=['quiet','normal','chatty'];
 const defaults = {start:'09:00',end:'18:00',days:[1,2,3,4,5],reminders:true,
   systemNotifications:false,edgePlay:true,roam:true,workAware:true,nickname:'',call:'nim',persona:'janmang',chattiness:'chatty',
@@ -24,7 +25,7 @@ function validateSettings(s) {
   const out = {start:s.start,end:s.end,days:[...new Set(s.days)].sort()};
   // Older settings have no theme. Preserve their Loopy appearance on upgrade.
   const theme=s.theme===undefined?'loopy':s.theme;
-  if(!['loopy','hachiware'].includes(theme))throw Error('화면 테마를 골라 주세요.');
+  if(typeof theme!=='string'||!Object.hasOwn(CHARACTERS,theme))throw Error('화면 테마를 골라 주세요.');
   out.theme=theme;
   for (const k of ['reminders','systemNotifications','edgePlay','roam','workAware','lunch','focus','reportAuto','planTomorrow','leaveBadge','onTop']) {
     if(typeof s[k]!=='boolean') throw Error('설정값을 확인해 주세요.');

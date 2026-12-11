@@ -20,10 +20,19 @@ const {createBuddyHost}=require('./buddy-host.cjs');
 const {MAX_BUDDIES}=require('./buddies.cjs');
 const {RAISE_MS,MENU_MS,layerPlan}=require('./layer.cjs');
 const {characters}=require('./character-assets.cjs');
-const {characterName,assetRoot}=require('./character.cjs');
-const {catalog,masks}=characters.loopy;
+const {characterOf,characterName,characterPose,notebookTitle,switchReaction}=require('./character.cjs');
+const {catalog}=characters.loopy;
 const character=()=>characterName(store?.value.settings);
-const characterFile=(...p)=>file(assetRoot(store?.value.settings),...p.map(v=>v==='icon.png'&&store?.value.settings.theme==='hachiware'?'icon-master.png':v));
+const characterFile=(...p)=>file(characterOf(store?.value.settings).root,...p);
+const brands=new Map(); // character id -> window icon and tray image, decoded once (the hachiware PNGs are 1254px)
+function brand(){
+  const c=characterOf(store?.value.settings);
+  if(!brands.has(c.id)){
+    const tray=nativeImage.createFromPath(characterFile('brand','tray.png'));
+    brands.set(c.id,{icon:nativeImage.createFromPath(characterFile(c.icon)),tray:(c.trayCrop?tray.crop(c.trayCrop):tray).resize({width:20,height:20})});
+  }
+  return brands.get(c.id);
+}
 const idle=createIdle({has:m=>Object.hasOwn(catalog,m)&&!catalog[m].partial});
 const root=path.resolve(__dirname,'..');
 const file=(...p)=>path.join(root,...p);
@@ -55,12 +64,12 @@ function snapshot(){
 }
 function publish(){if(panel&&!panel.isDestroyed())panel.webContents.send('office:state',snapshot());}
 function options(page,width,height) {
-  return {width,height,show:false,webPreferences,icon:characterFile('brand','icon.png'),title:page};
+  return {width,height,show:false,webPreferences,icon:brand().icon,title:page};
 }
 function showPanel(page){
   if(!panel || panel.isDestroyed()){
-    panel=new BrowserWindow({...options(character()+'의 업무 수첩',510,680),minWidth:390,minHeight:490,
-      backgroundColor:store.value.settings.theme==='hachiware'?'#fbf8f1':'#fff8f3'});
+    panel=new BrowserWindow({...options(notebookTitle(store.value.settings),510,680),minWidth:390,minHeight:490,
+      backgroundColor:characterOf(store.value.settings).canvas});
     secure(panel);
     panel.on('closed',()=>{panel=null;});
     panel.once('ready-to-show',()=>{panel.show();panel.focus();});
@@ -135,7 +144,7 @@ function renderPet(){
     :store.value.perch&&following()&&!walking&&Object.hasOwn(catalog,'perch')?'perch':null;
   const payload={motion:on?current.motion:(walking?'walk':stroll||idleMotion),line:on?current.line:'',
     facing:on?(current.facing??1):(walker?.mode==='walk'?walker.facing:face),bubble:on?current.bubble:null,
-    badge:talk.leftBadge(new Date(),store.value.settings),theme:store.value.settings.theme};
+    badge:talk.leftBadge(new Date(),store.value.settings),...characterPose(store.value.settings)};
   const key=JSON.stringify(payload);
   if(latestSprite!==key){pet.webContents.send('pet:pose',payload);latestSprite=key;}
   const talking=Boolean(current.talk&&on);
@@ -177,7 +186,7 @@ function showTalk(next,motion){
   if(hidden)setHidden(false);
   const bubble=talk.view(next,talkContext());
   const typed=Boolean(bubble.input||bubble.times);
-  const ttl=typed||bubble.days?180000:60000;
+  const ttl=typed||bubble.days||bubble.characters?180000:60000;
   current={motion:motionFor(motion||bubble.motion,bubble.fallback||'idle'),line:bubble.line,until:Date.now()+ttl,talk:next,bubble};
   setTyping(typed);hold(ttl);renderPet();
 }
@@ -218,6 +227,8 @@ const EFFECTS={
     if(e.settings)d.settings=validateSettings({...d.settings,...e.settings});
     d.onboarded=true;
   }),
+  // picked on the first step of the first meeting: switch at once, so the rest of the questions come from that character
+  theme:e=>{store.change(d=>{d.settings=validateSettings({...d.settings,theme:e.theme});});refreshCharacter();},
   add:e=>addTodo(e.title),
   toggle:e=>toggleTodo(e.id),
   carry:()=>carryTodos(),
@@ -434,7 +445,7 @@ function noticeRoutine(now,talking){
   else act(motionFor(event.motion,event.fallback||'idle'),event.line,12000);
   if(event.id.endsWith('/leave')&&state.settings.reportAuto)showPanel('report');
   if(event.notify&&event.line&&state.settings.systemNotifications&&Notification.isSupported()){
-    const n=new Notification({title:character(),body:event.line,icon:characterFile('brand','icon.png')});
+    const n=new Notification({title:character(),body:event.line,icon:brand().icon});
     liveNotifications.add(n);
     n.on('click',()=>{liveNotifications.delete(n);showPanel();});
     n.on('close',()=>liveNotifications.delete(n));
@@ -516,16 +527,9 @@ function snooze(on=true){
   setSnooze(on);
   act('wave',say(on?'snooze':'unsnooze',store.value.settings));publish();
 }
-function trayIcon(){
-  const image=nativeImage.createFromPath(characterFile('brand','tray.png'));
-  const icon=store.value.settings.theme==='hachiware'?image.crop({x:245,y:300,width:780,height:780}):image;
-  return icon.resize({width:20,height:20});
-}
+// Window titles follow each page's document.title, which the pages set from the pose or the settings.
 function refreshCharacter(){
-  pet?.setTitle(character());
-  if(panel&&!panel.isDestroyed())panel.setTitle(character()+'의 업무 수첩');
-  for(const w of buddies?.windows()||[])w.setTitle('분신 '+character());
-  if(tray){tray.setImage(trayIcon());tray.setToolTip(character()+'의 업무 수첩');updateMenu();}
+  if(tray){tray.setImage(brand().tray);tray.setToolTip(notebookTitle(store.value.settings));updateMenu();}
 }
 function updateMenu(){
   tray.setContextMenu(trackMenu(Menu.buildFromTemplate([
@@ -546,7 +550,7 @@ function connect(){
   });
   handle('pet:hello',()=>pet,()=>{
     latestSprite='';renderPet();
-    return {catalog,masks,characters};
+    return {characters};
   });
   ipcMain.on('pet:pointer',(e,inside)=>{
     if(e.sender===pet?.webContents&&typeof inside==='boolean')pet.setIgnoreMouseEvents(!inside,{forward:true});
@@ -640,8 +644,9 @@ function connect(){
       checkRoutine();
       if(switched){
         refreshCharacter();
-        if(current.talk)showTalk(current.talk);
-        else act('wave',say('menu',store.value.settings));
+        const reaction=switchReaction({hidden,talking:Boolean(current.talk&&busy())});
+        if(reaction==='talk')showTalk(current.talk);
+        else if(reaction==='greet')act('wave',say('menu',store.value.settings));
       }
       renderPet();
     } else if(action==='buddyAdd'){
@@ -711,7 +716,7 @@ function init(){
     if(!store.value.onboarded)setTimeout(()=>showTalk(talk.open('onboard',talkContext())),1500);
   });
   pet.loadFile(file('ui','pet.html'));
-  buddies=createBuddyHost({store,catalog,masks,characters,html:file('ui','buddy.html'),
+  buddies=createBuddyHost({store,catalog,characters,html:file('ui','buddy.html'),
     makeWindow:(x,y)=>topWindow('분신 '+character(),x,y),trackMenu,
     getMain:()=>{
       const b=compact||pet.getBounds();let p={};
@@ -724,7 +729,7 @@ function init(){
     announce:kind=>{act('celebrate',say(kind==='add'?'buddyAdd':'buddyBye',store.value.settings),3500);publish();updateMenu();}
   });
   buddies.start();
-  tray=new Tray(trayIcon());tray.on('double-click',showPanel);refreshCharacter();
+  tray=new Tray(brand().tray);tray.on('double-click',showPanel);refreshCharacter();
   screen.on('display-removed',homePosition);screen.on('display-metrics-changed',homePosition);
   const sleep=()=>{locked=true;setTyping(false);syncWatcher();pet.hide();};
   const wake=()=>{locked=false;if(!hidden)pet.showInactive();syncWatcher();checkRoutine();applyLayer();};

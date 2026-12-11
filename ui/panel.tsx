@@ -1,10 +1,10 @@
 import {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {characterName,personaLabels} from '../app/character.cjs';
+import {CHARACTERS,characterName,characterOf,notebookTitle} from '../app/character.cjs';
 import {callName,say} from '../app/voice.cjs';
 import {CHAT_LABELS} from '../app/talk.cjs';
 import {visibleTodos,carriedTodos} from '../app/todos.cjs';
-import {CharacterContext,useCharacter,LoopyArt,Check,Segmented,Switch,Days} from './parts';
+import {CharacterContext,useCharacter,LoopyArt,Sprite,Check,Segmented,Switch,Days,type Theme} from './parts';
 import {Routines,type Routine} from './routines';
 import {Buddies,type Buddy} from './buddies';
 import {UpdateButton,UpdateGuide,type Update} from './update';
@@ -12,7 +12,7 @@ import {Report} from './report';
 import {greetingFor} from '../app/greeting.cjs';
 type Persona='janmang'|'dadeong'|'calm';
 type Chattiness='quiet'|'normal'|'chatty';
-type Settings={theme:'loopy'|'hachiware';start:string;end:string;days:number[];reminders:boolean;systemNotifications:boolean;edgePlay:boolean;roam:boolean;workAware:boolean;
+type Settings={theme:Theme;start:string;end:string;days:number[];reminders:boolean;systemNotifications:boolean;edgePlay:boolean;roam:boolean;workAware:boolean;
   nickname:string;call:'nim'|'ssi'|'a';persona:Persona;chattiness:Chattiness;lunch:boolean;lunchStart:string;lunchEnd:string;
   focus:boolean;focusStart:string;focusEnd:string;wrapMinutes:number;corner:'br'|'bl'|'tr'|'tl';reportAuto:boolean;planTomorrow:boolean;leaveBadge:boolean;onTop:boolean};
 type Todo={id:string;title:string;day:string;done:boolean;doneDay:string|null;focus?:boolean};
@@ -51,7 +51,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
     {list.length>0&&<div className="card stamps">
       <div className="card-head"><strong>오늘의 도장판</strong><span className="count">{done} / {list.length}</span></div>
       <div className="stamp-row" aria-hidden="true">{list.slice(0,12).map((t,i)=><span key={t.id} className={i<done?'stamp on':'stamp'}>
-        {i<done&&(stampArt?<img src={c.root+'/ui/stamp-loopy.png'} alt=""/>:c.text('뤂','✓'))}</span>)}
+        {i<done&&(stampArt?<img src={c.root+'/ui/stamp-loopy.png'} alt=""/>:c.mark)}</span>)}
         {list.length>12&&<span className="more">+{list.length-12}</span>}</div>
       <p>{left?c.text(`${left}개만 더 하면 오늘 도장판 완성이뤂!`,`${left}개 더 하면 다 모인다, 도장!`):say('stampDone',state.settings)}</p></div>}
 
@@ -84,6 +84,41 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
   </section>;
 }
 
+// Like a game's character select: both stand on a stage, the picked one in color and hopping, the other grey and stepped back.
+// Picking only previews; the form's save (or the button here) switches the pet, clones and notebook.
+function CharacterPicker({value,saved,voice,onChange}:{value:Theme;saved:Theme;voice:string;onChange:(v:Theme)=>void}){
+  const all=Object.values(CHARACTERS), picked=characterOf({theme:value}), previewing=value!==saved;
+  const step=(by:number)=>onChange(all[(all.findIndex(c=>c.id===value)+by+all.length)%all.length].id as Theme);
+  return <fieldset className="card character-picker">
+    <legend>캐릭터 선택<span className={'picker-status'+(previewing?' on':'')}>{previewing?'미리 보는 중':CHARACTERS[saved].name+' 사용 중'}</span></legend>
+    <div className="stage">
+      <button type="button" className="stage-arrow prev" aria-label="이전 캐릭터" onClick={()=>step(-1)}>‹</button>
+      <div className="stage-options" role="radiogroup" aria-label="캐릭터">
+        {all.map(({id,name})=><CharacterContext.Provider value={id as Theme} key={id}>
+          <label className={'stage-option'+(value===id?' on':'')} data-theme={id}>
+            <input className="sr" type="radio" name="theme" value={id} checked={value===id} onChange={()=>onChange(id as Theme)}/>
+            <span className="stage-cursor" aria-hidden="true"/>
+            <span className="stage-pick"><Sprite sheet="idle" frame={0} label={name+' 서 있는 모습'} className="stage-art"/></span>
+            <span className="stage-pedestal" aria-hidden="true"/>
+            <span className="stage-name">{name}</span>
+            {saved===id&&<small className="stage-saved">지금 사용 중</small>}
+          </label></CharacterContext.Provider>)}
+      </div>
+      <button type="button" className="stage-arrow next" aria-label="다음 캐릭터" onClick={()=>step(1)}>›</button>
+    </div>
+    <div className="stage-info">
+      <strong>{picked.name}</strong>
+      <p className="preview-bubble">{voice}</p>
+    </div>
+    <div className="stage-tags">{picked.tags.map(t=><span key={t}>{t}</span>)}<span>펫 · 분신 · 수첩이 함께 바뀌어요</span></div>
+    {previewing
+      ?<div className="stage-decide"><p>미리 보는 중이에요. 바꾸면 {picked.name}가 화면에 나와 인사해요. 할 일, 루틴, 근무 일정은 그대로 남아요.</p>
+        <div className="actions"><button type="button" className="secondary" onClick={()=>onChange(saved)}>원래대로</button>
+          <button type="submit" className="primary">{picked.choose}</button></div></div>
+      :<small className="hint">다른 캐릭터를 누르면 수첩 색과 말투를 먼저 보여 드려요.</small>}
+  </fieldset>;
+}
+
 function SettingsForm({state,run}:{state:State;run:Run}){
   const c=useCharacter();
   const [draft,setDraft]=useState<Settings>(state.settings);
@@ -93,31 +128,20 @@ function SettingsForm({state,run}:{state:State;run:Run}){
   useEffect(()=>{setDraft(d=>({...d,leaveBadge:state.settings.leaveBadge}));},[state.settings.leaveBadge]);
   const [saved,setSaved]=useState(false);
   function change<K extends keyof Settings>(key:K,v:Settings[K]){setDraft({...draft,[key]:v});setSaved(false);}
-  const name=draft.nickname.trim()||'말랑';
+  const name=draft.nickname.trim()||'말랑', pet=characterName(draft), voice=say('menu',draft);
   useEffect(()=>{
-    document.documentElement.dataset.theme=draft.theme||'loopy';
-    return ()=>{document.documentElement.dataset.theme=state.settings.theme||'loopy';};
+    document.documentElement.dataset.theme=draft.theme;
+    return ()=>{document.documentElement.dataset.theme=state.settings.theme;};
   },[draft.theme,state.settings.theme]);
   const calls:[Settings['call'],string][]=[['nim',callName(name,'nim')],['ssi',callName(name,'ssi')],['a',callName(name,'a')]];
   return <section className="settings"><form onSubmit={async e=>{e.preventDefault();setSaved(await run('settings',draft));}}>
-    <fieldset className="card theme-picker">
-      <legend>캐릭터 테마</legend>
-      <div className="theme-options">
-        {([['loopy','루피','분홍빛의 포근한 수첩'],['hachiware','하치와레','하늘빛의 산뜻한 수첩']] as const).map(([id,label,detail])=>
-          <label className={'theme-option theme-'+id} key={id}>
-            <input type="radio" name="theme" value={id} checked={(draft.theme||'loopy')===id} onChange={()=>change('theme',id)}/>
-            <span className="theme-swatches" aria-hidden="true"><i/><i/><i/></span>
-            <strong>{label}</strong><small>{detail}</small>
-          </label>)}
-      </div>
-      <small className="hint">색상과 말투를 미리 보고, 저장하면 캐릭터·분신·수첩에 함께 적용해요.</small>
-    </fieldset>
+    <CharacterPicker value={draft.theme} saved={state.settings.theme} voice={voice} onChange={v=>change('theme',v)}/>
     <div className="card">
-      <h2>{characterName(draft)}와 나</h2>
+      <h2>{pet}와 나</h2>
       <label className="field">부르는 이름<input maxLength={12} placeholder="이름이나 별명" value={draft.nickname} onChange={e=>change('nickname',e.target.value)}/></label>
       <Segmented label="부르는 방식" value={draft.call} options={calls} onChange={v=>change('call',v)}/>
-      <Segmented label="말투" value={draft.persona} options={draft.theme==='hachiware'?[['janmang','씩씩하게'],['dadeong','다정하게'],['calm','조용하게']]:[['janmang','잔망'],['dadeong','다정'],['calm','차분']]} onChange={v=>change('persona',v)}/>
-      <p className="preview-bubble">{say('menu',draft)}</p>
+      <Segmented label="말투" value={draft.persona} options={Object.entries(characterOf(draft).personaChoices) as [Persona,string][]} onChange={v=>change('persona',v)}/>
+      <p className="preview-bubble">{voice}</p>
       <Segmented label="수다 레벨" value={draft.chattiness} options={Object.entries(CHAT_LABELS) as [Chattiness,string][]} onChange={v=>change('chattiness',v)}/>
       <small className="hint">{{quiet:'출퇴근 인사와 아침·퇴근 확인만 해요.',normal:'두 시간에 한 번 모션을 바꾸고 한마디 해요.',chatty:'매 정각마다 한마디 해요.'}[draft.chattiness]}</small>
     </div>
@@ -136,19 +160,19 @@ function SettingsForm({state,run}:{state:State;run:Run}){
         <label className="field">집중 끝<input required type="time" value={draft.focusEnd} onChange={e=>change('focusEnd',e.target.value)}/></label></div>}
     </div>
     <div className="card">
-      <h2>{characterName(draft)}의 행동</h2>
+      <h2>{pet}의 행동</h2>
       <Switch label="출근 · 업무 정리 · 퇴근 말풍선" checked={draft.reminders} onChange={v=>change('reminders',v)}/>
       <Switch label="말풍선과 함께 시스템 알림 받기" checked={draft.systemNotifications} onChange={v=>change('systemNotifications',v)}/>
       <Switch label="화면을 자유롭게 산책하기" hint="쉬다가 걷다가, 공중에 두면 바닥으로 폴짝 내려와요" checked={draft.roam} onChange={v=>change('roam',v)}/>
       <Switch label="다른 창 위에 항상 띄우기" hint="ERP나 다른 프로그램 창에 가려지지 않아요. 끄면 쓰는 창 뒤로 비켜 있다가, 말을 걸 때와 올라탄 창 위에서만 앞으로 나와요"
         checked={draft.onTop} onChange={v=>change('onTop',v)}/>
       <Switch label="퇴근 전에 내일 할 일 묻고 아침에 브리핑" hint="마무리 알림 뒤에 내일 할 일을 묻고, 다음 날 출근하면 오늘 할 일을 알려 줘요" checked={draft.planTomorrow} onChange={v=>change('planTomorrow',v)}/>
-      <Switch label="퇴근까지 남은 시간 항상 보기" hint={`근무 시간에 ${characterName(draft)} 머리 위에 '퇴근까지 2시간 15분'처럼 작게 띄워 둬요`} checked={draft.leaveBadge} onChange={v=>change('leaveBadge',v)}/>
+      <Switch label="퇴근까지 남은 시간 항상 보기" hint={`근무 시간에 ${pet} 머리 위에 '퇴근까지 2시간 15분'처럼 작게 띄워 둬요`} checked={draft.leaveBadge} onChange={v=>change('leaveBadge',v)}/>
       <Switch label="퇴근할 때 리포트 자동으로 열기" hint="오늘 해낸 일과 이번 주 도장판을 보여 줘요" checked={draft.reportAuto} onChange={v=>change('reportAuto',v)}/>
-      <fieldset className="field"><legend>{characterName(draft)} 기본 자리</legend><div className="corners">
+      <fieldset className="field"><legend>{pet} 기본 자리</legend><div className="corners">
         {([['tl','왼쪽 위'],['tr','오른쪽 위'],['bl','왼쪽 아래'],['br','오른쪽 아래']] as [Settings['corner'],string][]).map(([v,text])=>
           <button key={v} type="button" aria-pressed={draft.corner===v} onClick={()=>change('corner',v)}><span className={'corner-dot '+v} aria-hidden="true"/>{text}</button>)}
-      </div><small className="hint">바꾸면 {characterName(draft)}가 그 자리로 가요. 산책을 끄면 그 자리에 머물러요.</small></fieldset>
+      </div><small className="hint">바꾸면 {pet}가 그 자리로 가요. 산책을 끄면 그 자리에 머물러요.</small></fieldset>
     </div>
     <details className="card advanced"><summary>상세 설정</summary>
       <Switch label="탐색기 · 엑셀 같은 창 위에 올라타서 놀기" hint="맨 앞에 띄운 파일 탐색기 · 엑셀 · 워드 · 파워포인트 · 한글 창(Mac은 Finder · 엑셀 · 워드 · 파워포인트) 윗변을 따라 걸어 다녀요"
@@ -175,7 +199,8 @@ function SettingsForm({state,run}:{state:State;run:Run}){
 
 function Profile({state}:{state:State}){
   const s=state.settings, who=callName(s.nickname,s.call);
-  const name=s.theme==='hachiware'?characterName(s)+' · '+personaLabels(s)[s.persona]:personaLabels(s)[s.persona];
+  // Loopy's persona labels already name her ("잔망루피"); the others get the name in front.
+  const c=characterOf(s), persona=c.personas[s.persona], name=persona.includes(c.name)?persona:c.name+' · '+persona;
   return <div className="card profile">
     <LoopyArt art={state.art} name={'persona-'+s.persona} sheet="wave" label={name} className="profile-art"/>
     <div><h2>{who?`${who}의 ${name}`:name}</h2><p className="preview-bubble">{say('menu',s)}</p></div>
@@ -186,7 +211,7 @@ function Office(){
   const [state,setState]=useState<State|null>(null),[page,setPage]=useState('오늘'),[error,setError]=useState('');
   const [guide,setGuide]=useState(false);
   useEffect(()=>{const off=window.office.subscribe(setState);window.office.read().then(setState).catch(e=>setError(e.message));return off;},[]);
-  useEffect(()=>{document.documentElement.dataset.theme=state?.settings.theme||'loopy';document.title=characterName(state?.settings)+'의 업무 수첩';},[state?.settings.theme]);
+  useEffect(()=>{document.documentElement.dataset.theme=characterOf(state?.settings).id;document.title=notebookTitle(state?.settings);},[state?.settings.theme]);
   useEffect(()=>window.office.onPage?.(next=>{if(next==='update'){setGuide(true);return;}setPage(next==='report'?'리포트':next);setError('');}),[]);
   async function run(a:string,v?:unknown){
     try{setError('');setState(await window.office.command(a,v));return true;}
@@ -195,7 +220,7 @@ function Office(){
   if(!state)return <p role="status">{error||'업무 수첩 여는 중…'}</p>;
   const stamp=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(new Date(state.today+'T12:00:00'));
   const hello=greeting(state);
-  return <CharacterContext.Provider value={state.settings.theme||'loopy'}><header><div><p className="date">{stamp}</p><h1>{hello.text}</h1>
+  return <CharacterContext.Provider value={state.settings.theme}><header><div><p className="date">{stamp}</p><h1>{hello.text}</h1>
     <UpdateButton update={state.update} onOpen={()=>setGuide(true)}/></div>
     <LoopyArt art={state.art} sheet={hello.sheet} label={characterName(state.settings)} className="hello"/></header>
     <nav aria-label="업무 수첩">{['오늘','내 루틴','나만의 루피'].map(item=><button key={item} aria-current={page===item?'page':undefined} onClick={()=>{setPage(item);setError('');}}>{item==='나만의 루피'?'나만의 '+characterName(state.settings):item}</button>)}</nav>

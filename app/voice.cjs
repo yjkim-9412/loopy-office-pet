@@ -7,8 +7,9 @@ const template=(text,values)=>text.replace(/\{(\w+)\}/g,(_,key)=>String(values[k
 function hachiwareLine(key,settings,n){
   let raw=hachiware.overrides[settings.persona]?.[key]??hachiware.base[key];
   if(raw===undefined)throw Error('Unknown line: '+key);
-  if(Array.isArray(raw))raw=raw[Math.abs(n??0)%raw.length];
-  const values={n:n??0,hours:n??0,minutes:n??0,duration:duration(n??0),end:n,title:n,version:n,...(n&&typeof n==='object'?n:{})};
+  const v=n??0;
+  if(Array.isArray(raw))raw=raw[Math.abs(v)%raw.length];
+  const values={n:v,hours:v,minutes:v,duration:duration(v),end:n,title:n,version:n,...(n&&typeof n==='object'?n:{})};
   if(key==='planDone'&&!n)raw=hachiware.branches.planDone_zero;
   if(key==='wrapLeft'&&!n)raw=hachiware.branches.wrapLeft_zero;
   if(key==='leftNow'&&n<=10)raw=hachiware.branches.leftNow_under_10_minutes;
@@ -387,8 +388,8 @@ const idleTalk={
   }
 };
 function idleLine(motion,settings={},n=0,named=false){
-  const set=isHachiware(settings)?hachiware.idleByMotion:idleTalk[settings.persona]||idleTalk.janmang;
-  const list=set[motion]||(!isHachiware(settings)&&idleTalk.janmang[motion])||set.look;
+  const own=isHachiware(settings), set=own?hachiware.idleByMotion:idleTalk[settings.persona]||idleTalk.janmang;
+  const list=set[motion]||(!own&&idleTalk.janmang[motion])||set.look;
   const text=list[Math.abs(n)%list.length];
   const who=named?callName(settings.nickname,settings.call):'';
   return who?`${who}, ${text}`:text;
@@ -407,10 +408,13 @@ const named=new Set(['planAsk','brief','otAsk','otDone','startEmpty','startReady
   'greetEarly','greetMorning','greetWork','greetEmpty','greetAllDone','greetWrap','greetLunch','greetFocus','greetSnooze',
   'greetAfter','greetAfterNone','greetOff','greetLate','reportAllDone','reportSome','reportNone']);
 const lineKeys=Object.keys(janmang);
-function say(key,settings={},n){
+function loopyLine(key,settings,n){
   const raw=(sets[settings.persona]||janmang)[key]??janmang[key];
   if(raw===undefined)throw Error('Unknown line: '+key);
-  const text=isHachiware(settings)?hachiwareLine(key,settings,n):typeof raw==='function'?raw(n):Array.isArray(raw)?raw[Math.abs(n??0)%raw.length]:raw;
+  return typeof raw==='function'?raw(n):Array.isArray(raw)?raw[Math.abs(n??0)%raw.length]:raw;
+}
+function say(key,settings={},n){
+  const text=isHachiware(settings)?hachiwareLine(key,settings,n):loopyLine(key,settings,n);
   const who=named.has(key)?callName(settings.nickname,settings.call):'';
   return who?`${who}, ${text}`:text;
 }

@@ -55,9 +55,15 @@ body[data-anchor=left] #line.talk{left:8px;right:auto;border-bottom-left-radius:
 .todo .title{font:14px/1.4 "Gowun Dodum","Malgun Gothic",sans-serif;overflow-wrap:anywhere}
 .todo[aria-pressed=true] .title{color:var(--completed);text-decoration:line-through}
 
-:root[data-theme=hachiware] #line{background:var(--surface)}
+#line[data-theme=hachiware]{background:var(--surface)}
 :root[data-theme=hachiware] #leave{background:var(--accent-soft);border-color:var(--selected-border)}
-:root[data-theme=hachiware] .primary{box-shadow:0 3px 0 var(--accent-shadow)}
-:root[data-theme=hachiware] .primary:hover:not(:disabled){background:var(--accent-hover)}
+#line[data-theme=hachiware] .primary{box-shadow:0 3px 0 var(--accent-shadow)}
+#line[data-theme=hachiware] .primary:hover:not(:disabled){background:var(--accent-hover)}
 #line button:disabled{opacity:.5;cursor:default}
 #line input::placeholder{color:var(--muted);opacity:1}
+
+/* first meeting: the stage itself is in stage.css; the bubble wears the picked character while choosing (pet.js) */
+.stage-form{display:flex;flex-direction:column;gap:10px}
+.stage{padding:6px 6px 10px}
+.stage-voice{margin:0;padding:8px 12px;border:2px solid var(--bubble-border);border-radius:14px 14px 14px 4px;font-size:14px;line-height:1.4}
+.stage-form .primary{min-height:44px;border-radius:999px;font-size:17px}

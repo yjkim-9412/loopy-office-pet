@@ -1,12 +1,26 @@
 import {createContext,useContext,useEffect,useRef} from 'react';
-import {assetRoot,characterName,personaLabels} from '../app/character.cjs';
+import {CHARACTERS} from '../app/character.cjs';
+import loopyMotions from '../assets/motions.json';
 import hachiwareMotions from '../assets/characters/hachiware/motions.json';
 
-export const CharacterContext=createContext<'loopy'|'hachiware'>('loopy');
-export function useCharacter(){
-  const theme=useContext(CharacterContext), settings={theme};
-  return {theme,name:characterName(settings),root:'../'+assetRoot(settings),personas:personaLabels(settings),
-    text:(loopy:string,hachiware:string)=>theme==='hachiware'?hachiware:loopy};
+export type Theme=keyof typeof CHARACTERS;
+type Rect={source:[number,number,number,number];dest:[number,number,number,number]};
+const catalogs:Record<Theme,Record<string,{rects?:Rect[]}>>={loopy:loopyMotions as any,hachiware:hachiwareMotions as any};
+// One object per character, built once, so every component sees the same values for a theme.
+const looks=Object.fromEntries(Object.values(CHARACTERS).map(c=>[c.id,{theme:c.id as Theme,name:c.name,mark:c.mark,root:'../'+c.root,catalog:catalogs[c.id as Theme],
+  text:(loopy:string,hachiware:string)=>c.id==='hachiware'?hachiware:loopy}]));
+export const CharacterContext=createContext<Theme>('loopy');
+export function useCharacter(){return looks[useContext(CharacterContext)];}
+
+// Decoded sheets shared by every thumbnail, keyed by URL (each character's sheets live under its own root).
+const sheets=new Map<string,Promise<HTMLImageElement>>();
+function sheetImage(url:string){
+  if(!sheets.has(url)){
+    const img=new Image();img.src=url;
+    const loading=img.decode().then(()=>img);sheets.set(url,loading);
+    loading.catch(()=>{if(sheets.get(url)===loading)sheets.delete(url);});
+  }
+  return sheets.get(url)!;
 }
 
 export function LoopyArt({art,name,sheet,frame=0,label,className=''}:{art:string[];name?:string;sheet:string;frame?:number;label:string;className?:string}){
@@ -14,20 +28,26 @@ export function LoopyArt({art,name,sheet,frame=0,label,className=''}:{art:string
   if(name&&art.includes(name))return <img className={'art '+className} src={character.root+'/ui/'+name+'.png'} alt={label}/>;
   return <Sprite sheet={sheet} frame={frame} label={label} className={className}/>;
 }
+// theme draws another character than the current one (the settings stage shows both)
 export function Sprite({sheet,frame,label,className}:{sheet:string;frame:number;label:string;className:string}){
   const character=useCharacter(),canvas=useRef<HTMLCanvasElement>(null);
   useEffect(()=>{
-    let active=true;const ctx=canvas.current?.getContext('2d');ctx?.clearRect(0,0,256,256);
-    const img=new Image();img.src=character.root+'/motions/'+sheet+'.png';
-    img.decode().then(()=>{
-      if(!active||!ctx)return;
-      const index=Math.max(0,Math.min(frame,7));
-      const rect=character.theme==='hachiware'?(hachiwareMotions as any)[sheet]?.rects[index]:null;
-      if(rect)ctx.drawImage(img,...rect.source as [number,number,number,number],...rect.dest as [number,number,number,number]);
-      else ctx.drawImage(img,index*256,0,256,256,0,0,256,256);
-    }).catch(()=>{});
-    return ()=>{active=false;};
-  },[character.root,character.theme,sheet,frame]);
+    const el=canvas.current;if(!el)return;
+    let active=true;const ctx=el.getContext('2d');ctx?.clearRect(0,0,256,256);
+    // Like <img loading="lazy">: load the sheet only once the canvas is on screen, so closed <details> load nothing.
+    const onScreen=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting))return;
+      onScreen.disconnect();
+      sheetImage(character.root+'/motions/'+sheet+'.png').then(img=>{
+        if(!active||!ctx)return;
+        const index=Math.max(0,Math.min(frame,7)), rect=character.catalog[sheet]?.rects?.[index];
+        if(rect)ctx.drawImage(img,...rect.source,...rect.dest);
+        else ctx.drawImage(img,index*256,0,256,256,0,0,256,256);
+      }).catch(()=>{});
+    },{rootMargin:'200px'});
+    onScreen.observe(el);
+    return ()=>{active=false;onScreen.disconnect();};
+  },[character,sheet,frame]);
   return <canvas ref={canvas} width={256} height={256} className={'art sprite '+className} role="img" aria-label={label}/>;
 }
 export function Check({done,label,onClick}:{done:boolean;label:string;onClick:()=>void}){

@@ -71,20 +71,7 @@ test('검수된 하치와레 38모션의 재생 순서·플래그와 보호한 �
   assert.equal(audit.lunch.sha256,'d0a8841b50ece2da9ae66a2b5996061270664a6b20c8a3318ac2033b35d163cc');
 });
 
-// Decode the actual RGBA pixels (same PNG filters as the existing Loopy geometry test).
-function readRGBA(file){
-  const b=fs.readFileSync(file),width=b.readUInt32BE(16),height=b.readUInt32BE(20),chunks=[];
-  assert.equal(b[24],8);assert.equal(b[25],6);assert.equal(b[28],0);
-  for(let at=8;at<b.length;){const n=b.readUInt32BE(at);if(b.toString('ascii',at+4,at+8)==='IDAT')chunks.push(b.subarray(at+8,at+8+n));at+=n+12;}
-  const raw=require('node:zlib').inflateSync(Buffer.concat(chunks)),stride=width*4,px=Buffer.alloc(stride*height);
-  for(let y=0;y<height;y++)for(let x=0;x<stride;x++){
-    const f=raw[y*(stride+1)],a=x>=4?px[y*stride+x-4]:0,b=y?px[(y-1)*stride+x]:0,c=x>=4&&y?px[(y-1)*stride+x-4]:0;
-    let pred=f===1?a:f===2?b:f===3?(a+b)>>1:0;
-    if(f===4){const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);pred=pa<=pb&&pa<=pc?a:pb<=pc?b:c;}
-    px[y*stride+x]=(raw[y*(stride+1)+x+1]+pred)&255;
-  }
-  return {width,height,px};
-}
+const {readRGBA}=require('./png.cjs');
 
 test('하치와레 실제 픽셀의 머리 폭·발선·304개 클릭 마스크가 표시 좌표와 일치',()=>{
   const widths={};

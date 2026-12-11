@@ -59,6 +59,29 @@ function daysForm(spec){
   return el('form',{class:'days',onsubmit:e=>{e.preventDefault();reply(spec.id,[...picked]);}},
     el('div',{class:'day-row'},buttons),el('button',{class:'primary',type:'submit'},spec.submit));
 }
+const loaded=window.office.petCatalog().then(value=>sprite.load(value));
+// Both characters stand on a stage (stage.css); the bubble wears the picked one's colors before deciding.
+function characterStage(spec){
+  let picked=spec.selected;
+  const voice=el('p',{class:'stage-voice'}), tags=el('div',{class:'stage-tags'}), submit=el('button',{class:'primary',type:'submit'});
+  const options=spec.options.map(o=>{
+    const art=el('canvas',{class:'stage-art',width:192,height:192,'aria-hidden':'true'});
+    loaded.then(()=>sprite.standing(art,o.id)).catch(()=>{});
+    const input=el('input',{class:'sr',type:'radio',name:'character',value:o.id,onchange:()=>{picked=o.id;sync();}});
+    const label=el('label',{class:'stage-option','data-theme':o.id},input,el('span',{class:'stage-cursor','aria-hidden':'true'}),
+      el('span',{class:'stage-pick'},art),el('span',{class:'stage-pedestal','aria-hidden':'true'}),el('span',{class:'stage-name'},o.name));
+    return {o,input,label};
+  });
+  function sync(){
+    const on=options.find(x=>x.o.id===picked)||options[0];
+    for(const x of options){x.input.checked=x===on;x.label.classList.toggle('on',x===on);}
+    voice.textContent=on.o.voice;tags.replaceChildren(...on.o.tags.map(t=>el('span',{},t)));submit.textContent=on.o.submit;
+    bubble.dataset.theme=on.o.id;
+  }
+  sync();
+  return el('form',{class:'stage-form',onsubmit:e=>{e.preventDefault();reply(spec.id,picked);}},
+    el('div',{class:'stage'},el('div',{class:'stage-options',role:'radiogroup','aria-label':'캐릭터'},options.map(x=>x.label))),voice,tags,submit);
+}
 function talkBubble(b){
   let focus=null;
   const parts=[el('button',{class:'close',type:'button','aria-label':'말풍선 닫기',onclick:()=>reply('close')},'×')];
@@ -68,7 +91,7 @@ function talkBubble(b){
   if(b.preview?.length)parts.push(el('ul',{class:'preview'},b.preview.map(t=>el('li',{},t))));
   if(b.todos?.length)parts.push(el('ul',{class:'todos'},b.todos.map(t=>el('li',{},
     el('button',{type:'button',class:'todo','aria-pressed':String(t.done),onclick:()=>reply('toggle',t.id)},
-      el('span',{class:'stamp','aria-hidden':'true'},t.done?(pose.theme==='hachiware'?'✓':'뤂'):''),el('span',{class:'title'},t.title))))));
+      el('span',{class:'stamp','aria-hidden':'true'},t.done?pose.mark:''),el('span',{class:'title'},t.title))))));
   if(b.input){
     const input=el('input',{type:'text',maxlength:b.input.max,placeholder:b.input.placeholder,'aria-label':b.input.placeholder,autocomplete:'off'});
     parts.push(el('form',{class:'ask',onsubmit:e=>{e.preventDefault();reply(b.input.id,input.value);}},
@@ -77,6 +100,7 @@ function talkBubble(b){
   }
   if(b.times){const form=timesForm(b.times);parts.push(form);focus=form.querySelector('input');}
   if(b.days)parts.push(daysForm(b.days));
+  if(b.characters)parts.push(characterStage(b.characters));
   if(b.choices?.length)parts.push(el('div',{class:'choices'},b.choices.map(c=>
     el('button',{type:'button',class:c.kind,onclick:()=>reply(c.id,c.value)},c.label))));
   bubble.replaceChildren(...parts);
@@ -87,9 +111,10 @@ function renderBubble(){
   if(key===bubbleKey)return;
   bubbleKey=key;
   const b=pose.bubble;
+  bubble.dataset.theme=pose.theme;
   bubble.className=b?'talk':'';
   bubble.setAttribute('role',b?'group':'status');
-  if(b)bubble.setAttribute('aria-label',(pose.theme==='hachiware'?'하치와레':'루피')+' 말풍선');else bubble.removeAttribute('aria-label');
+  if(b)bubble.setAttribute('aria-label',pose.name+' 말풍선');else bubble.removeAttribute('aria-label');
   bubble.hidden=!b&&!pose.line;
   if(b)talkBubble(b);else bubble.textContent=pose.line;
   fit();
@@ -109,18 +134,15 @@ function fit(){
 }
 window.office.onPose(next=>{
   pose=next;
-  const theme=next.theme==='hachiware'?'hachiware':'loopy';
-  const changed=document.documentElement.dataset.theme!==theme;
-  document.documentElement.dataset.theme=theme;
-  const name=theme==='hachiware'?'하치와레':'루피';
-  document.title=name;canvas.setAttribute('aria-label',name+' 부르기');
-  renderBubble();
-  if(changed)fit();
+  if(document.documentElement.dataset.theme!==next.theme){
+    document.documentElement.dataset.theme=next.theme;
+    document.title=next.name;canvas.setAttribute('aria-label',next.name+' 부르기');
+  }
+  renderBubble(); // keyed on the theme too, so a switch re-fits the window
   leave.textContent=pose.badge||'';
   leave.hidden=!pose.badge||!bubble.hidden;
   sprite.setPose(next);
 });
-window.office.petCatalog().then(value=>sprite.load(value));
 window.addEventListener('mousemove',e=>{mouse={x:e.clientX,y:e.clientY};pointer();trackPat(e);});
 let moved=false;
 canvas.addEventListener('pointerdown',e=>{

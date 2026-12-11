@@ -1,5 +1,6 @@
-/* Existing Loopy colors are the default, including for saved settings without a theme. */
-:root {
+/* Existing Loopy colors are the default, including for saved settings without a theme.
+   Any element can carry data-theme too, so one part of a page (a stage option, a previewing bubble) can wear the other character. */
+:root, [data-theme="loopy"] {
   color-scheme: light;
   --display: Jua, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   --ink: #3e1f33;
@@ -38,10 +39,12 @@
   --accent-hover: #57213e;
   --sky: #f6a9bf;
   --cheek: #f6a9bf;
+  --stage-top: #fdf0f4;
+  --stage-floor: #f7d9e3;
 }
 
 /* Hachiware: sky blue cap, warm paper, brown linework and small cheek accents. */
-:root[data-theme="hachiware"] {
+[data-theme="hachiware"] {
   --ink: #49352d;
   --text-secondary: #63564d;
   --muted: #72665c;
@@ -78,4 +81,6 @@
   --indicator: #356485;
   --notification: #356485;
   --preview-fill: #e9f3f9;
+  --stage-top: #eef5fa;
+  --stage-floor: #d6e7f1;
 }

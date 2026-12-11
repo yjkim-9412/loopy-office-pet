@@ -6,7 +6,7 @@ import {say} from '../app/voice.cjs';
 import {LoopyArt,useCharacter} from './parts';
 
 type Todo={id:string;title:string;day:string;done:boolean;doneDay:string|null};
-type Props={state:{settings:{theme?:'loopy'|'hachiware';start:string;end:string;days:number[];nickname:string;call:'nim'|'ssi'|'a';persona:string};todos:Todo[];today:string;art:string[]};
+type Props={state:{settings:{theme?:Theme;start:string;end:string;days:number[];nickname:string;call:'nim'|'ssi'|'a';persona:string};todos:Todo[];today:string;art:string[]};
   run:(a:string,v?:unknown)=>Promise<boolean>;onClose:()=>void};
 
 export function Report({state,run,onClose}:Props){
@@ -14,7 +14,7 @@ export function Report({state,run,onClose}:Props){
   const r=buildReport(state);
   const s=state.settings;
   const stampArt=state.art.includes('stamp-loopy');
-  const mark=(on:boolean)=>on&&(stampArt?<img src={c.root+'/ui/stamp-loopy.png'} alt=""/>:c.text('뤂','✓'));
+  const mark=(on:boolean)=>on&&(stampArt?<img src={c.root+'/ui/stamp-loopy.png'} alt=""/>:c.mark);
   const date=new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long'}).format(new Date(state.today+'T12:00:00'));
   const full=r.week.length>0&&r.stampedDays===r.week.length;
   const [text,setText]=useState('');

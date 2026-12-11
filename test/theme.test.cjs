@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {defaults,validateSettings}=require('../app/routine.cjs');
 const {openStore}=require('../app/store.cjs');
+const {switchReaction,characterPose}=require('../app/character.cjs');
 
 function temporaryStore(t){
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'office-theme-'));
@@ -39,4 +40,17 @@ test('지원하지 않는 테마는 저장 검증에서 거부하고 구버전 �
   for(const theme of ['',null,'unknown','../hachiware',{}])assert.throws(()=>validateSettings({...defaults,theme}),/화면 테마/);
   const old={...defaults};delete old.theme;
   assert.equal(validateSettings(old).theme,'loopy');
+});
+
+test('테마를 바꿔도 숨긴 캐릭터는 숨긴 채로 두고, 아직 열린 말풍선만 새 말투로 다시 말함',()=>{
+  assert.equal(switchReaction({hidden:true,talking:true}),'none');
+  assert.equal(switchReaction({hidden:true,talking:false}),'none');
+  assert.equal(switchReaction({hidden:false,talking:true}),'talk');
+  assert.equal(switchReaction({hidden:false,talking:false}),'greet');
+});
+
+test('창에 보내는 포즈에는 캐릭터 ID·이름·도장 글자가 함께 실리고, 모르는 테마는 루피로 그림',()=>{
+  assert.deepEqual(characterPose({theme:'hachiware'}),{theme:'hachiware',name:'하치와레',mark:'✓'});
+  assert.deepEqual(characterPose({theme:'loopy'}),{theme:'loopy',name:'루피',mark:'뤂'});
+  for(const theme of [undefined,'unknown','toString','__proto__'])assert.equal(characterPose({theme}).theme,'loopy');
 });

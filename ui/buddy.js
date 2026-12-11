@@ -6,10 +6,10 @@ function pointer(){
   if(over!==inside){inside=over;window.office.buddyPointer(inside);}
 }
 window.office.onPose(next=>{
-  const theme=next.theme==='hachiware'?'hachiware':'loopy';
-  document.documentElement.dataset.theme=theme;
-  const name='분신 '+(theme==='hachiware'?'하치와레':'루피');
-  document.title=name;document.getElementById('pet').setAttribute('aria-label',name);
+  if(document.documentElement.dataset.theme!==next.theme){
+    document.documentElement.dataset.theme=next.theme;
+    document.title='분신 '+next.name;document.getElementById('pet').setAttribute('aria-label',document.title);
+  }
   sprite.setPose(next);
 });
 window.office.buddyHello().then(value=>sprite.load(value));

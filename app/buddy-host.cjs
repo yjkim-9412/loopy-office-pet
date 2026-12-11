@@ -2,7 +2,7 @@
 // every frame with buddies.cjs, and answers their clicks and right-click menus.
 const {ipcMain,screen,Menu}=require('electron');
 const {randomUUID}=require('node:crypto');
-const {characterName}=require('./character.cjs');
+const {characterName,characterPose}=require('./character.cjs');
 const {PW,PH}=require('./edge.cjs');
 const {PATTERNS,PATTERN_LABELS,PACES,PACE_LABELS,BUDDY_MOTIONS,MAX_BUDDIES,buddyPrefs,changePattern,spawnBuddy,stepBuddy}=require('./buddies.cjs');
 
@@ -11,7 +11,7 @@ const PERIOD_EVERY=5000; // how often to look again at which part of the day it 
 
 // getPeriod() -> idle.cjs periodFor for the current moment
 // onChange()  -> a clone's pattern or settings changed outside the panel (auto change, right-click menu)
-function createBuddyHost({store,catalog,masks,characters,html,makeWindow,getMain,isHidden,announce,getPeriod=()=>'work',onChange=()=>{},trackMenu=m=>m}) {
+function createBuddyHost({store,catalog,characters,html,makeWindow,getMain,isHidden,announce,getPeriod=()=>'work',onChange=()=>{},trackMenu=m=>m}) {
   const live=new Map();
   let timer=null, reactions=0, period=null, periodAt=0; // the last getPeriod() answer and when
   const motion=m=>Object.hasOwn(catalog,m)?m:'idle';
@@ -62,7 +62,7 @@ function createBuddyHost({store,catalog,masks,characters,html,makeWindow,getMain
       slot.state=out.buddy;
       const x=Math.round(out.buddy.x), y=Math.round(out.buddy.y), b=slot.win.getBounds();
       if(b.x!==x||b.y!==y)slot.win.setPosition(x,y,false);
-      const pose={motion:motion(out.motion),line:'',facing:out.facing,bubble:null,theme:store.value.settings.theme}, key=JSON.stringify(pose);
+      const pose={motion:motion(out.motion),line:'',facing:out.facing,bubble:null,...characterPose(store.value.settings)}, key=JSON.stringify(pose);
       if(key!==slot.pose){slot.pose=key;slot.win.webContents.send('pet:pose',pose);}
     }
     if(changed)onChange();
@@ -111,7 +111,7 @@ function createBuddyHost({store,catalog,masks,characters,html,makeWindow,getMain
 
   ipcMain.handle('buddy:hello',e=>{
     if(!slotOf(e.sender))throw Error('잘못된 요청입니다.');
-    return {catalog,masks,characters};
+    return {characters};
   });
   ipcMain.on('buddy:pointer',(e,inside)=>{
     const found=slotOf(e.sender);

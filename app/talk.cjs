@@ -1,12 +1,11 @@
 const {CALLS,PERSONAS,callName,duration,say}=require('./voice.cjs');
-const {personaLabels}=require('./character.cjs');
+const {CHARACTERS,characterOf}=require('./character.cjs');
 const {CHATTINESS,TIME,at,nextWorkDay,shift}=require('./routine.cjs');
 const {visibleTodos,pendingTodos,plannedFor}=require('./todos.cjs');
 const {routineLine}=require('./routines.cjs');
 const {briefLine}=require('./plan.cjs');
 const overtime=require('./overtime.cjs');
-const STEPS=['name','call','hours','days','lunch','persona','chat'];
-const PERSONA_LABELS={janmang:'잔망루피',dadeong:'다정루피',calm:'차분루피'};
+const STEPS=['character','name','call','hours','days','lunch','persona','chat'];
 const CHAT_LABELS={quiet:'조용히',normal:'적당히',chatty:'수다쟁이'};
 
 const pendingOf=ctx=>pendingTodos(ctx.todos,ctx.today);
@@ -29,7 +28,7 @@ function leftAnswer(now,s){
 
 function open(kind,ctx,extra={}) {
   if(overtime.KINDS.has(kind))return overtime.openOvertime(kind,extra);
-  if(kind==='onboard')return {kind,step:'name',draft:{},error:''};
+  if(kind==='onboard')return {kind,step:'character',draft:{},error:''};
   if(kind==='write')return {kind,count:0};
   if(kind==='morning')return {kind,carry:extra.carry??0};
   if(kind==='routine')return {kind,routine:extra.routine,slot:extra.slot};
@@ -47,8 +46,13 @@ function onboardView(talk,s) {
   const progress={step:STEPS.indexOf(talk.step)+1,total:STEPS.length};
   const line=key=>talk.error?say(talk.error,s):say(key,s);
   switch(talk.step) {
+    // each option previews its own look and voice, so the bubble can switch between them before anything is saved
+    case 'character': return {motion:'wave',progress,line:'함께할 친구를 골라 줘요!',
+      characters:{id:'character',selected:characterOf(s).id,options:Object.values(CHARACTERS).map(c=>({id:c.id,name:c.name,
+        voice:say('menu',{...s,theme:c.id}),tags:c.tags,submit:c.choose}))}};
     case 'name': return {motion:'wave',progress,line:line('askName'),
-      input:{id:'name',placeholder:'이름이나 별명',max:12,submit:'좋아'},choices:[choice('skip','나중에 할래','ghost')]};
+      input:{id:'name',placeholder:'이름이나 별명',max:12,submit:'좋아'},
+      choices:[choice('back','캐릭터 다시 고르기','ghost'),choice('skip','나중에 할래','ghost')]};
     case 'call': return {motion:'wave',progress,line:line('askCall'),
       choices:CALLS.map(c=>choice('call',callName(s.nickname,c),'secondary',c))};
     case 'hours': return {motion:'clock',progress,line:line('askHours'),
@@ -58,7 +62,7 @@ function onboardView(talk,s) {
       times:{id:'lunch',start:s.lunchStart,end:s.lunchEnd,labels:['시작','끝'],submit:'알려 줘'},
       choices:[choice('nolunch','점심 알림은 괜찮아','ghost')]};
     case 'persona': return {motion:'wave',progress,line:line('askPersona'),
-      choices:PERSONAS.map(p=>choice('persona',personaLabels(s)[p],'secondary',p))};
+      choices:PERSONAS.map(p=>choice('persona',characterOf(s).personas[p],'secondary',p))};
     default: return {motion:'idle',progress,line:line('askChat'),
       choices:CHATTINESS.map(c=>choice('chat',CHAT_LABELS[c],'secondary',c))};
   }
@@ -117,7 +121,10 @@ function answerOnboard(talk,id,value,ctx) {
   if(id==='skip')return {talk:null,effects:[{type:'onboard',settings:null}],line:say('skip',ctx.settings),motion:'wave'};
   const times=v=>v&&TIME.test(v.start)&&TIME.test(v.end)?v:null;
   switch(talk.step) {
+    // saved at once (not with the draft), so the pet turns into the pick for the rest of the questions, even if they're skipped
+    case 'character': return id==='character'&&Object.hasOwn(CHARACTERS,value)?{...next('name'),effects:[{type:'theme',theme:value}]}:retry();
     case 'name': {
+      if(id==='back')return next('character');
       if(id!=='name')return retry();
       const nickname=String(value??'').trim().slice(0,12);
       return nickname?next('call',{nickname}):next('hours',{nickname:''});
@@ -216,4 +223,4 @@ function answer(talk,msg,ctx) {
   }
 }
 
-module.exports={PERSONA_LABELS,CHAT_LABELS,open,view,answer,visibleTodos,leftAnswer,leftBadge};
+module.exports={CHAT_LABELS,open,view,answer,visibleTodos,leftAnswer,leftBadge};
