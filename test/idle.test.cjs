@@ -1,7 +1,8 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {GAPS,POOLS,HOLD,createIdle,poolFor,periodFor}=require('../app/idle.cjs');
-const {idleLine,idleTalk,PERSONAS}=require('../app/voice.cjs');
+const {idleLine,PERSONAS}=require('../app/voice.cjs');
+const {idleTalk}=require('../app/characters/loopy/voice.cjs');
 const {defaults}=require('../app/routine.cjs');
 const catalog=require('../assets/motions.json');
 const SEC=1000, MIN=60*SEC;

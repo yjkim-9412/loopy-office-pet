@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
 const {characters}=require('../app/character-assets.cjs');
 const {say,lineKeys,PERSONAS,idleLine,boredLine,longWorkLine}=require('../app/voice.cjs');
-const draft=require('../app/hachiware-voice.json');
+const draft=require('../app/characters/hachiware/voice.json');
 const {defaults}=require('../app/routine.cjs');
 const {routineLine}=require('../app/routines.cjs');
 const talk=require('../app/talk.cjs');

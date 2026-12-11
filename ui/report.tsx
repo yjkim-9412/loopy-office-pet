@@ -49,7 +49,7 @@ export function Report({state,run,onClose}:Props){
         ?<ul className="report-list">{planned.map(t=><li key={t.id}><span className="dot plan-dot" aria-hidden="true"/>{t.title}</li>)}</ul>
         :<p className="hint">적어 두면 내일 아침 출근할 때 {c.name}가 브리핑해 줘요.</p>}
       <form className="add" onSubmit={async e=>{e.preventDefault();if(text.trim()&&await run('addTomorrow',text))setText('');}}>
-        <input aria-label="내일 할 일" maxLength={160} placeholder={c.text('내일 할 일을 적어 줘뤂','적어 두자, 내일 할 일!')} value={text} onChange={e=>setText(e.target.value)}/>
+        <input aria-label="내일 할 일" maxLength={160} placeholder={c.ui('tomorrowTodo')} value={text} onChange={e=>setText(e.target.value)}/>
         <button className="primary" disabled={!text.trim()}>적기</button></form>
     </div>
 
@@ -57,10 +57,10 @@ export function Report({state,run,onClose}:Props){
       <div className="card-head"><strong>이번 주 도장판</strong><span className="count">{r.stampedDays} / {r.week.length}</span></div>
       <div className="week">{r.week.map(d=><div key={d.key} className={'day'+(d.today?' today':'')}>
         <span className={'stamp'+(d.stamped?' on':'')}>{mark(d.stamped)}</span><small>{d.today?'오늘':d.label}</small></div>)}</div>
-      <p className="hint">{full?c.text('이번 주 도장판 완성이뤂!','다 모였다, 이번 주 도장! 기념사진 찍고 싶다.'):c.text('할 일을 하나라도 끝낸 날마다 도장 한 칸이뤂.','하나라도 해낸 날에는 도장을 쾅, 하나씩 찍어 둘게.')}</p>
+      <p className="hint">{full?c.ui('weekFull'):c.ui('weekHint')}</p>
     </div>
 
-    <footer><span className="say">{c.text(`내일 ${s.start}에 만나뤂`,`만나자, 내일 ${s.start}에!`)}</span>
+    <footer><span className="say">{c.ui('seeYou',{start:s.start})}</span>
       <button type="button" className="secondary small" onClick={onClose}>수첩으로</button></footer>
   </section>;
 }

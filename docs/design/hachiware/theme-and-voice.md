@@ -83,7 +83,7 @@
 
 ## 대사 초안과 연결 결과
 
-[voice-draft.json](voice-draft.json)에 기존 `lineKeys` **97개 전체**의 기본 대사, 말투별 주요 변형 26개, 대기 모션 14종, 업무 앱 7종, 장시간 작업 대사를 정리했다. 초안은 제작 기록으로 보존하며, 런타임 데이터는 `app/hachiware-voice.json`으로 옮겼다. 아래 6개 항목의 연결을 완료했다.
+[voice-draft.json](voice-draft.json)에 기존 `lineKeys` **97개 전체**의 기본 대사, 말투별 주요 변형 26개, 대기 모션 14종, 업무 앱 7종, 장시간 작업 대사를 정리했다. 초안은 제작 기록으로 보존하며, 런타임 데이터는 `app/characters/hachiware/voice.json`으로 옮겼다. 아래 6개 항목의 연결을 완료했다.
 
 1. 지금 구현된 `settings.theme`를 캐릭터 테마 선택 기준으로 확장한다. 별도의 중복 캐릭터 선택값을 만들지 않는다.
 2. `say`, `idleLine`, `boredLine`, `longWorkLine` 모두 테마별 대사 묶음을 선택하도록 연결한다. 루피 경로는 원문 그대로 유지한다.

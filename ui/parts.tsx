@@ -1,5 +1,5 @@
 import {createContext,useContext,useEffect,useRef} from 'react';
-import {CHARACTERS} from '../app/character.cjs';
+import {CHARACTERS,uiText} from '../app/character.cjs';
 import loopyMotions from '../assets/motions.json';
 import hachiwareMotions from '../assets/characters/hachiware/motions.json';
 
@@ -8,7 +8,7 @@ type Rect={source:[number,number,number,number];dest:[number,number,number,numbe
 const catalogs:Record<Theme,Record<string,{rects?:Rect[]}>>={loopy:loopyMotions as any,hachiware:hachiwareMotions as any};
 // One object per character, built once, so every component sees the same values for a theme.
 const looks=Object.fromEntries(Object.values(CHARACTERS).map(c=>[c.id,{theme:c.id as Theme,name:c.name,mark:c.mark,root:'../'+c.root,catalog:catalogs[c.id as Theme],
-  text:(loopy:string,hachiware:string)=>c.id==='hachiware'?hachiware:loopy}]));
+  ui:(key:string,values?:Record<string,string|number>)=>uiText({theme:c.id},key,values)}]));
 export const CharacterContext=createContext<Theme>('loopy');
 export function useCharacter(){return looks[useContext(CharacterContext)];}
 

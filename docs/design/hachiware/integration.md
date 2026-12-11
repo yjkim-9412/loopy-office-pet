@@ -27,10 +27,18 @@
 
 ## 대사
 
-`app/hachiware-voice.json`에 97개 상황 키, 3가지 말투, 대기 모션 14종,
+`app/characters/hachiware/voice.json`에 97개 상황 키, 3가지 말투, 대기 모션 14종,
 업무 앱 7종 및 장시간 작업 대사를 연결했다. 별도 말투가 없는 키는 하치와레 기본 대사로만
 보충한다. 루피 원문과 말투 ID는 보존한다. 호칭·수량·시간·버전은 기존 값을 사용하며,
 0개나 빈 브리핑은 별도 문장을 쓴다. 사용자 지정 루틴 문장은 변경하지 않는다.
+
+## 캐릭터 패키지
+
+캐릭터마다 다른 글은 모두 `app/characters/<id>/` 패키지에 있다. `pack.cjs` 하나에 이름, 말투 라벨, 캐릭터 선택에 쓰는 태그(`tags`)와 결정 버튼 문구(`choose`), 수첩 화면 문구(`ui`), 대사 함수(`voice`)를 모았다. 루피 대사는 `loopy/voice.cjs`, 하치와레 대사는 `hachiware/voice.json`과 그 읽기 함수 `hachiware/voice.cjs`다. 패키지가 갖출 항목(97개 상황 키, 화면 문구 키, 대사 함수 4개)은 `app/characters/contract.cjs`가 정한다.
+
+공통 코드는 `characterOf(settings)`로 받은 패키지만 읽는다. 대사는 `say`·`idleLine`·`boredLine`·`longWorkLine`, 화면 문구는 `useCharacter().ui(키, 값)`과 `uiText(settings, 키, 값)`으로 가져온다. 호칭을 붙이는 규칙처럼 모든 캐릭터에 같은 규칙만 `app/voice.cjs`에 남겼다. `test/packs.test.cjs`가 두 패키지의 계약 충족을 검사한다. 공통 코드(`app/*.cjs`, `ui/*.tsx·js·html`)에 캐릭터 이름, "뤂", 캐릭터별 문구 분기가 다시 들어오지 않았는지도 검사한다. 설정 화면의 권리 표기만 예외다.
+
+새 캐릭터를 더하려면 패키지 폴더를 만들고 `app/character.cjs`의 `CHARACTERS`에 한 줄을 넣는다. 그림과 모션 메타데이터(`motions.json`, `hit.json`)는 아직 `app/character-assets.cjs`와 `ui/parts.tsx`에 캐릭터 ID로 등록한다.
 
 ## 검증
 

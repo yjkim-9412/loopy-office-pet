@@ -36,7 +36,7 @@ export function Routines({routines,motions,routineMotions,nickname,call,run}:Pro
     </div>
 
     {routines.length===0&&<div className="card presets">
-      <strong>{c.text('이런 루틴은 어때뤂?','해 볼래? 이런 루틴부터!')}</strong>
+      <strong>{c.ui('routineSuggest')}</strong>
       <div className="row wrap">{PRESETS.filter(p=>motions[p.motion]).map(p=>
         <button key={p.title} type="button" className="secondary small" onClick={()=>run('routineAdd',{...p,on:true})}>{p.title} 추가</button>)}</div>
     </div>}
@@ -70,7 +70,7 @@ export function Routines({routines,motions,routineMotions,nickname,call,run}:Pro
         <button key={m} type="button" aria-pressed={draft.motion===m} onClick={()=>change('motion',m)}>
           <LoopyArt art={[]} sheet={m} label="" className="thumb"/>{motions[m]}</button>)}</div></fieldset>
       <label className="field">말풍선 한마디
-        <input maxLength={60} placeholder={c.text('{호칭}, 물 한 잔 마셔뤂!','{호칭}, 물 한 잔 같이 마실까?')} value={draft.line} onChange={e=>change('line',e.target.value)}/>
+        <input maxLength={60} placeholder={c.ui('routineLine')} value={draft.line} onChange={e=>change('line',e.target.value)}/>
         <small className="hint">{'{호칭}'} 자리에는 ‘{who}’이 들어가요. 비워 두면 말투에 맞춰 {c.name}가 골라요.</small>
       </label>
       <div className="row"><button type="button" className="secondary" onClick={()=>{setDraft(blank);setAdding(false);}}>취소</button>

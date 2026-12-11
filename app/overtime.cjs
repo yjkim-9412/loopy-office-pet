@@ -1,4 +1,4 @@
-// "설마… 야근이뤂?": after the work day ends, notice that the computer is still in use, ask once,
+// Overtime check: after the work day ends, notice that the computer is still in use, ask once,
 // keep the user company while they work late, and check in every hour until they head home.
 const {dayKey,shifts}=require('./routine.cjs');
 const {say}=require('./voice.cjs');

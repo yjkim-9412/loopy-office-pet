@@ -257,5 +257,7 @@
     "powerpoint": "발표 자료 만들고 있구나! 조용히 응원할게.",
     "mail": "메일 쓰는 중이구나. 천천히 해도 돼."
   },
-  "longWork": "{app} 작업이 {minutes}분째네! 잠깐 쉬어 갈까?"
+  "longWork": "{app} 작업이 {minutes}분째네! 잠깐 쉬어 갈까?",
+  "workAppDefault": "잠깐 눈을 쉬게 할까?",
+  "appDefault": "업무"
 }

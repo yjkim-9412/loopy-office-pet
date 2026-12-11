@@ -35,7 +35,7 @@ function validateSettings(s) {
   if(nickname.length>12 || /[\u0000-\u001f]/.test(nickname)) throw Error('이름은 12자까지 적어 주세요.');
   out.nickname=nickname;
   if(!CALLS.includes(s.call)) throw Error('부르는 방식을 골라 주세요.');
-  if(!PERSONAS.includes(s.persona)) throw Error('루피 말투를 골라 주세요.');
+  if(!PERSONAS.includes(s.persona)) throw Error('말투를 골라 주세요.');
   if(!CHATTINESS.includes(s.chattiness)) throw Error('수다 레벨을 골라 주세요.');
   Object.assign(out,{call:s.call,persona:s.persona,chattiness:s.chattiness});
   if(!TIME.test(s.lunchStart)||!TIME.test(s.lunchEnd)) throw Error('점심시간을 확인해 주세요.');
@@ -44,7 +44,7 @@ function validateSettings(s) {
   if(!TIME.test(s.focusStart)||!TIME.test(s.focusEnd)) throw Error('집중 시간을 확인해 주세요.');
   if(s.focus && s.focusStart>=s.focusEnd) throw Error('집중 시간이 끝나는 시각을 시작보다 늦게 정해 주세요.');
   if(!WRAP_MINUTES.includes(s.wrapMinutes)) throw Error('마무리 알림 시점을 골라 주세요.');
-  if(!CORNERS.includes(s.corner)) throw Error('루피 자리를 골라 주세요.');
+  if(!CORNERS.includes(s.corner)) throw Error('기본 자리를 골라 주세요.');
   Object.assign(out,{focusStart:s.focusStart,focusEnd:s.focusEnd,wrapMinutes:s.wrapMinutes,corner:s.corner});
   return out;
 }

@@ -43,7 +43,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
   const chat=CHAT_LABELS[state.settings.chattiness];
   return <section className="today">
     {carry.length>0&&state.carryDismissed!==state.today&&<div className="card carry">
-      <div className="card-head"><strong>{c.text(`어제 남은 일 ${carry.length}개가 있뤂`,`있어, 어제 남은 일 ${carry.length}개!`)}</strong>
+      <div className="card-head"><strong>{c.ui('carry',{n:carry.length})}</strong>
         <span>{carry.slice(0,2).map(t=>t.title).join(' · ')}{carry.length>2?' 외':''}</span></div>
       <div className="row"><button className="primary" onClick={()=>run('carry')}>오늘로 가져오기</button>
         <button className="secondary" onClick={()=>run('keepCarry')}>그대로 둘게</button></div></div>}
@@ -53,7 +53,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
       <div className="stamp-row" aria-hidden="true">{list.slice(0,12).map((t,i)=><span key={t.id} className={i<done?'stamp on':'stamp'}>
         {i<done&&(stampArt?<img src={c.root+'/ui/stamp-loopy.png'} alt=""/>:c.mark)}</span>)}
         {list.length>12&&<span className="more">+{list.length-12}</span>}</div>
-      <p>{left?c.text(`${left}개만 더 하면 오늘 도장판 완성이뤂!`,`${left}개 더 하면 다 모인다, 도장!`):say('stampDone',state.settings)}</p></div>}
+      <p>{left?c.ui('stampLeft',{n:left}):say('stampDone',state.settings)}</p></div>}
 
     {focus&&<div className="card focus">
       <svg className="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
@@ -61,7 +61,7 @@ function Today({state,run,onReport}:{state:State;run:Run;onReport:()=>void}){
       <Check done={focus.done} label={focus.done?focus.title+' 완료 취소':focus.title+' 완료'} onClick={()=>run('toggle',focus.id)}/></div>}
 
     <form className="add" onSubmit={async e=>{e.preventDefault();if(text.trim()&&await run('add',text))setText('');}}>
-      <input aria-label="새 할 일" maxLength={160} placeholder={c.text('새로운 할 일을 적어 줘뤂','알려 줘, 새로 할 일!')} value={text} onChange={e=>setText(e.target.value)}/>
+      <input aria-label="새 할 일" maxLength={160} placeholder={c.ui('newTodo')} value={text} onChange={e=>setText(e.target.value)}/>
       <button className="primary" disabled={!text.trim()}>적기</button></form>
 
     {!list.length&&<div className="empty">
@@ -179,7 +179,7 @@ function SettingsForm({state,run}:{state:State;run:Run}){
         checked={draft.edgePlay} onChange={v=>change('edgePlay',v)}/>
       <Switch label="엑셀 · 구글 문서 같은 업무 앱 알아보기" hint="오래 붙잡고 있으면 가끔 지루함을 표현해요. 창 제목은 키워드만 확인하고 저장하지 않아요" checked={draft.workAware} onChange={v=>change('workAware',v)}/>
     </details>
-    <button className="primary save" type="submit">{saved?c.text('저장했뤂!','됐다, 저장!'):'설정 저장'}</button></form>
+    <button className="primary save" type="submit">{saved?c.ui('saved'):'설정 저장'}</button></form>
     <Buddies buddies={state.buddies||[]} max={state.maxBuddies} motions={state.motions} buddyMotions={state.buddyMotions||[]}
       now={state.buddyNow||{}} run={run}/>
     <UpdateGuide update={state.update} run={run}/>
@@ -199,7 +199,7 @@ function SettingsForm({state,run}:{state:State;run:Run}){
 
 function Profile({state}:{state:State}){
   const s=state.settings, who=callName(s.nickname,s.call);
-  // Loopy's persona labels already name her ("잔망루피"); the others get the name in front.
+  // A persona label that already contains the character's name is shown as is; otherwise the name goes in front.
   const c=characterOf(s), persona=c.personas[s.persona], name=persona.includes(c.name)?persona:c.name+' · '+persona;
   return <div className="card profile">
     <LoopyArt art={state.art} name={'persona-'+s.persona} sheet="wave" label={name} className="profile-art"/>
@@ -223,14 +223,14 @@ function Office(){
   return <CharacterContext.Provider value={state.settings.theme}><header><div><p className="date">{stamp}</p><h1>{hello.text}</h1>
     <UpdateButton update={state.update} onOpen={()=>setGuide(true)}/></div>
     <LoopyArt art={state.art} sheet={hello.sheet} label={characterName(state.settings)} className="hello"/></header>
-    <nav aria-label="업무 수첩">{['오늘','내 루틴','나만의 루피'].map(item=><button key={item} aria-current={page===item?'page':undefined} onClick={()=>{setPage(item);setError('');}}>{item==='나만의 루피'?'나만의 '+characterName(state.settings):item}</button>)}</nav>
+    <nav aria-label="업무 수첩">{['오늘','내 루틴','mine'].map(item=><button key={item} aria-current={page===item?'page':undefined} onClick={()=>{setPage(item);setError('');}}>{item==='mine'?'나만의 '+characterName(state.settings):item}</button>)}</nav>
     {error&&<p className="error" role="alert">{error}</p>}
     {guide&&<UpdateGuide update={state.update} run={run} onClose={()=>setGuide(false)}/>}
     {page==='오늘'&&<Today state={state} run={run} onReport={()=>setPage('리포트')}/>}
     {page==='리포트'&&<Report state={state} run={run} onClose={()=>setPage('오늘')}/>}
     {page==='내 루틴'&&<Routines routines={state.routines||[]} motions={state.motions} routineMotions={state.routineMotions||[]}
       nickname={state.settings.nickname} call={state.settings.call} run={run}/>}
-    {page==='나만의 루피'&&<section className="my-loopy">
+    {page==='mine'&&<section className="my-loopy">
       <Profile state={state}/>
       <SettingsForm state={state} run={run}/>
       <details className="card motions"><summary>모션 미리보기</summary><div className="gallery">{Object.entries(state.motions).map(([id,label])=>
