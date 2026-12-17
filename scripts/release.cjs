@@ -8,12 +8,26 @@ const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { newer, latestVersion } = require('../app/update.cjs');
 
-const NOTES = `설치한 Windows 앱(0.2.1 이상)은 루피가 알아서 이 버전으로 바꿔요. 처음 설치하거나 포터블·Mac을 쓰면 아래에서 내 컴퓨터에 맞는 파일을 받아요. 설치 방법은 저장소의 docs/INSTALL.md에 있어요.
+const NOTES = `## 루피와 하치와레 중 함께 일할 캐릭터를 고르세요
 
-- Windows: LoopyOffice-Setup-…-x64.exe (설치) 또는 LoopyOffice-Portable-…-x64.exe (설치 없이)
-- Mac: …-mac-arm64.dmg (애플 칩) 또는 …-mac-x64.dmg (인텔)
+처음 실행할 때 말풍선에서 캐릭터를 고를 수 있어요. 기존에 루피를 쓰셨다면 **업무 수첩 → 나만의 루피 → 캐릭터 선택 → 하치와레 → 하치와레로 결정!**을 누르세요.
 
-비상업용 팬 제작물입니다. 루피(「뽀롱뽀롱 뽀로로」)와 잔망루피에 관한 권리는 권리자(아이코닉스 등)에게 있으며, 이 앱은 권리자와 관계가 없습니다.`;
+- 하치와레의 동작 38종과 세 가지 말투를 만나 보세요.
+- 캐릭터를 바꾸면 펫과 분신, 수첩 그림과 대사가 함께 바뀌어요.
+- 다시 실행해도 선택한 캐릭터가 나타나요. 기존 할 일, 루틴, 근무 일정은 유지돼요.
+
+## 설치와 업데이트
+
+설치형 Windows 앱은 0.2.1부터 새 버전을 자동으로 받아요. 처음 설치하거나 포터블 또는 Mac을 쓰신다면 아래 파일 중 하나를 받으세요.
+
+- Windows 설치용은 **LoopyOffice-Setup-…-x64.exe**
+- Windows 포터블은 **LoopyOffice-Portable-…-x64.exe**
+- Mac Apple Silicon은 **…-mac-arm64.dmg**
+- Mac Intel은 **…-mac-x64.dmg**
+
+[설치 안내](https://github.com/yjkim-9412/loopy-office-pet/blob/main/docs/INSTALL.md)에서 설치와 업데이트 방법을 확인하세요. 배포용 개발자 서명과 Apple 공증이 없어 처음 실행할 때 보안 안내가 나타날 수 있어요.
+
+비상업용 팬 제작물입니다. 루피와 잔망루피에 관한 권리는 아이코닉스 등 각 권리자에게, 치이카와와 하치와레에 관한 권리는 나가노 등 각 권리자에게 있습니다. 이 앱은 각 권리자와 관계가 없습니다.`;
 
 // every file a release carries, named by package.json's artifactName patterns; latest.yml is what installed apps read
 function releaseFiles(version, build = require('../package.json').build) {

@@ -128,6 +128,7 @@ test('예전에 정각 모션을 끈 사람은 조용히 모드로 옮기고 첫
 test('첫 만남: 루피가 차례로 묻고 마지막에 한 번에 저장',()=>{
   const ctx=ctxOf();
   let t=open('onboard',ctx),r;
+  t=answer(t,{id:'character',value:'loopy'},ctx).talk;
   assert.equal(view(t,ctx).input.id,'name');
   t=answer(t,{id:'name',value:'말랑'},ctx).talk;
   assert.deepEqual(view(t,ctx).choices.map(c=>c.label),['말랑님','말랑 씨','말랑아']);
@@ -149,7 +150,8 @@ test('첫 만남: 루피가 차례로 묻고 마지막에 한 번에 저장',()=
 
 test('첫 만남: 잘못된 대답은 같은 질문을 다시 하고, 건너뛰면 기본값으로 시작',()=>{
   const ctx=ctxOf();
-  let t=answer(open('onboard',ctx),{id:'name',value:''},ctx).talk;
+  const named=answer(open('onboard',ctx),{id:'character',value:'loopy'},ctx).talk;
+  let t=answer(named,{id:'name',value:''},ctx).talk;
   assert.ok(view(t,ctx).times,'이름 없이 넘어가면 호칭 질문을 건너뜀');
   const same=answer(t,{id:'hours',value:{start:'09:00',end:'09:00'}},ctx);
   assert.equal(same.talk.step,t.step);
@@ -157,6 +159,40 @@ test('첫 만남: 잘못된 대답은 같은 질문을 다시 하고, 건너뛰�
   const skip=answer(open('onboard',ctx),{id:'skip'},ctx);
   assert.equal(skip.talk,null);
   assert.deepEqual(skip.effects,[{type:'onboard',settings:null}]);
+});
+
+test('첫 만남은 무대에 선 루피와 하치와레 중 하나를 고르는 것부터 시작',()=>{
+  const ctx=ctxOf();
+  const first=view(open('onboard',ctx),ctx);
+  assert.deepEqual(first.progress,{step:1,total:8});
+  assert.equal(first.characters.id,'character');
+  assert.equal(first.characters.selected,'loopy');
+  assert.deepEqual(first.characters.options.map(o=>o.id),['loopy','hachiware']);
+  const [loopy,hachiware]=first.characters.options;
+  assert.equal(loopy.name,'루피');assert.equal(hachiware.name,'하치와레');
+  assert.match(loopy.voice,/뤂[!?.]$/,'루피 카드는 루피 말투로 미리 들려줌');
+  assert.equal(hachiware.voice,say('menu',{...defaults,theme:'hachiware'}));
+  assert.equal(loopy.submit,'루피로 결정!');assert.equal(hachiware.submit,'하치와레로 결정!');
+  const again=ctxOf({theme:'hachiware'});
+  assert.equal(view(open('onboard',again),again).characters.selected,'hachiware','설정에서 첫 만남을 다시 열면 지금 캐릭터가 골라져 있음');
+});
+
+test('캐릭터를 결정하면 바로 그 캐릭터로 바뀌고, 이름 질문부터 그 말투로 묻고, 다시 고르러 돌아갈 수 있음',()=>{
+  const ctx=ctxOf();
+  const wrong=answer(open('onboard',ctx),{id:'character',value:'pikachu'},ctx);
+  assert.equal(wrong.talk.step,'character');
+  assert.deepEqual(wrong.effects,[]);
+  const r=answer(open('onboard',ctx),{id:'character',value:'hachiware'},ctx);
+  assert.deepEqual(r.effects,[{type:'theme',theme:'hachiware'}]);
+  assert.equal(r.talk.step,'name');
+  // main applies the effect before the next view, so the following questions read the saved pick
+  const after=ctxOf({theme:'hachiware'});
+  const ask=view(r.talk,after);
+  assert.equal(ask.line,say('askName',{...defaults,theme:'hachiware'}));
+  assert.ok(ask.choices.some(c=>c.id==='back'),'이름 질문에 캐릭터 다시 고르기가 있음');
+  const back=answer(r.talk,{id:'back'},after).talk;
+  assert.equal(back.step,'character');
+  assert.equal(view(back,after).characters.selected,'hachiware');
 });
 
 test('루피를 누르면 할 수 있는 일을 루피가 알려 줌',()=>{

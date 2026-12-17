@@ -27,25 +27,25 @@ export function UpdateGuide({update,run,onClose}:{update?:Update;run:Run;onClose
     <small className="hint">지금 쓰는 버전 {version}{latest&&latest!==version?` · 새 버전 ${latest}`:''}</small>
     {state==='ready'&&<>
       <ol className="steps">
-        <li><b>지금 업데이트하기</b>를 누르면 루피가 잠깐 사라져요.</li>
+        <li><b>지금 업데이트하기</b>를 누르면 캐릭터가 잠깐 사라져요.</li>
         <li>몇 초 뒤 새 버전으로 다시 나타나요.</li>
         <li>할 일, 루틴, 설정, 분신은 그대로 남아요.</li>
       </ol>
       <div className="row"><button type="button" className="primary" onClick={()=>run('updateInstall')}>지금 업데이트하기</button>{later}</div>
-      <small className="hint">나중에 하면, 루피를 종료할 때 알아서 설치돼요.</small>
+      <small className="hint">나중에 하면, 앱을 종료할 때 알아서 설치돼요.</small>
     </>}
     {state==='downloading'&&<>
       <div className="progress" role="progressbar" aria-valuenow={update.percent??0} aria-valuemin={0} aria-valuemax={100}>
         <span style={{width:(update.percent??0)+'%'}}/></div>
-      <small className="hint">다 받으면 여기에 <b>지금 업데이트하기</b> 버튼이 생겨요. 그동안 루피를 계속 써도 괜찮아요.</small>
+      <small className="hint">다 받으면 여기에 <b>지금 업데이트하기</b> 버튼이 생겨요. 그동안 앱을 계속 써도 괜찮아요.</small>
     </>}
     {state==='notice'&&<>
       <ol className="steps">
         <li><b>다운로드 페이지 열기</b>를 눌러요. 새 버전 {latest} 페이지가 열려요.</li>
         {mac?<li>Apple 칩 Mac은 <code>mac-arm64.dmg</code>, 인텔 Mac은 <code>mac-x64.dmg</code>를 받아요.</li>
           :<li><code>Portable</code> 파일을 받아요. <code>Setup</code> 파일로 설치하면 다음부터는 알아서 업데이트돼요.</li>}
-        {mac?<li>루피를 종료하고 dmg를 열어 Loopy Office를 응용 프로그램 폴더로 끌어 넣은 뒤 ‘대치’를 눌러요.</li>
-          :<li>루피를 종료하고 새로 받은 파일을 실행해요. 예전 파일은 지워도 돼요.</li>}
+        {mac?<li>앱을 종료하고 dmg를 열어 Loopy Office를 응용 프로그램 폴더로 끌어 넣은 뒤 ‘대치’를 눌러요.</li>
+          :<li>앱을 종료하고 새로 받은 파일을 실행해요. 예전 파일은 지워도 돼요.</li>}
         <li>할 일, 루틴, 설정, 분신은 그대로 남아요.</li>
       </ol>
       <div className="row"><button type="button" className="primary" onClick={()=>run('updateOpen')}>다운로드 페이지 열기</button>{later}</div>
@@ -55,7 +55,7 @@ export function UpdateGuide({update,run,onClose}:{update?:Update;run:Run;onClose
         :state==='checking'?'새 버전이 있는지 보고 있어요…'
         :state==='latest'?`지금 쓰는 버전(${version})이 최신이에요.`
         :state==='error'?'업데이트를 확인하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'
-        :'새 버전은 루피가 하루에 몇 번 알아서 확인해요.'}</p>
+        :'새 버전은 앱이 하루에 몇 번 알아서 확인해요.'}</p>
       {mode!=='off'&&<button type="button" className="secondary" disabled={state==='checking'} onClick={()=>run('updateCheck')}>지금 업데이트 확인</button>}
     </>}
   </div>;

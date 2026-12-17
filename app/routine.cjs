@@ -1,10 +1,11 @@
 const {CALLS,PERSONAS,say}=require('./voice.cjs');
 const {pendingTodos}=require('./todos.cjs');
+const {CHARACTERS}=require('./character.cjs');
 const CHATTINESS=['quiet','normal','chatty'];
 const defaults = {start:'09:00',end:'18:00',days:[1,2,3,4,5],reminders:true,
   systemNotifications:false,edgePlay:true,roam:true,workAware:true,nickname:'',call:'nim',persona:'janmang',chattiness:'chatty',
   lunch:false,lunchStart:'12:00',lunchEnd:'13:00',focus:false,focusStart:'14:00',focusEnd:'16:00',
-  wrapMinutes:15,corner:'br',reportAuto:false,planTomorrow:true,leaveBadge:false,onTop:true};
+  wrapMinutes:15,corner:'br',reportAuto:false,planTomorrow:true,leaveBadge:false,onTop:true,theme:'loopy'};
 const CORNERS=['br','bl','tr','tl'], WRAP_MINUTES=[10,15,30];
 const pad = n => String(n).padStart(2,'0');
 const TIME=/^([01]\d|2[0-3]):[0-5]\d$/;
@@ -22,6 +23,10 @@ function validateSettings(s) {
   if (s.start===s.end) throw Error('출근과 퇴근 시각을 다르게 정해 주세요.');
   if (!Array.isArray(s.days)||!s.days.length||s.days.some(d=>!Number.isInteger(d)||d<0||d>6)) throw Error('근무 요일을 선택해 주세요.');
   const out = {start:s.start,end:s.end,days:[...new Set(s.days)].sort()};
+  // Older settings have no theme. Preserve their Loopy appearance on upgrade.
+  const theme=s.theme===undefined?'loopy':s.theme;
+  if(typeof theme!=='string'||!Object.hasOwn(CHARACTERS,theme))throw Error('화면 테마를 골라 주세요.');
+  out.theme=theme;
   for (const k of ['reminders','systemNotifications','edgePlay','roam','workAware','lunch','focus','reportAuto','planTomorrow','leaveBadge','onTop']) {
     if(typeof s[k]!=='boolean') throw Error('설정값을 확인해 주세요.');
     out[k]=s[k];
@@ -30,7 +35,7 @@ function validateSettings(s) {
   if(nickname.length>12 || /[\u0000-\u001f]/.test(nickname)) throw Error('이름은 12자까지 적어 주세요.');
   out.nickname=nickname;
   if(!CALLS.includes(s.call)) throw Error('부르는 방식을 골라 주세요.');
-  if(!PERSONAS.includes(s.persona)) throw Error('루피 말투를 골라 주세요.');
+  if(!PERSONAS.includes(s.persona)) throw Error('말투를 골라 주세요.');
   if(!CHATTINESS.includes(s.chattiness)) throw Error('수다 레벨을 골라 주세요.');
   Object.assign(out,{call:s.call,persona:s.persona,chattiness:s.chattiness});
   if(!TIME.test(s.lunchStart)||!TIME.test(s.lunchEnd)) throw Error('점심시간을 확인해 주세요.');
@@ -39,7 +44,7 @@ function validateSettings(s) {
   if(!TIME.test(s.focusStart)||!TIME.test(s.focusEnd)) throw Error('집중 시간을 확인해 주세요.');
   if(s.focus && s.focusStart>=s.focusEnd) throw Error('집중 시간이 끝나는 시각을 시작보다 늦게 정해 주세요.');
   if(!WRAP_MINUTES.includes(s.wrapMinutes)) throw Error('마무리 알림 시점을 골라 주세요.');
-  if(!CORNERS.includes(s.corner)) throw Error('루피 자리를 골라 주세요.');
+  if(!CORNERS.includes(s.corner)) throw Error('기본 자리를 골라 주세요.');
   Object.assign(out,{focusStart:s.focusStart,focusEnd:s.focusEnd,wrapMinutes:s.wrapMinutes,corner:s.corner});
   return out;
 }

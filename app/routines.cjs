@@ -19,7 +19,7 @@ function validateRoutine(r,motions,today) {
   if(!Number.isInteger(every)||every<1||every>4)throw Error('1~4시간마다 중에서 골라 주세요.');
   const until=r.repeat==='interval'?(TIME.test(r.until)?r.until:'18:00'):'';
   if(r.repeat==='interval'&&until<=r.time)throw Error('끝나는 시각을 시작보다 늦게 정해 주세요.');
-  if(!motions.includes(r.motion))throw Error('루피 동작을 골라 주세요.');
+  if(!motions.includes(r.motion))throw Error('동작을 골라 주세요.');
   const line=String(r.line??'').trim();
   if(line.length>60)throw Error('한마디는 60자까지 적어 주세요.');
   return {title,time:r.time,repeat:r.repeat,days,every,until,motion:r.motion,line,on:r.on!==false,

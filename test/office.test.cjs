@@ -85,26 +85,7 @@ test('재시작해도 TODO와 이미 보낸 알림을 유지',t=>{
   assert.equal(a.value.todos.length,1);
 });
 
-function readRGBA(file){
-  const zlib=require('node:zlib'),buf=fs.readFileSync(file);
-  const width=buf.readUInt32BE(16),height=buf.readUInt32BE(20),idat=[];
-  for(let at=8;at<buf.length;){
-    const len=buf.readUInt32BE(at),type=buf.toString('ascii',at+4,at+8);
-    if(type==='IDAT')idat.push(buf.subarray(at+8,at+8+len));
-    at+=12+len;
-  }
-  const raw=zlib.inflateSync(Buffer.concat(idat)),stride=width*4,out=Buffer.alloc(stride*height);
-  for(let y=0;y<height;y++){
-    const filter=raw[y*(stride+1)],line=raw.subarray(y*(stride+1)+1,(y+1)*(stride+1));
-    for(let x=0;x<stride;x++){
-      const a=x>=4?out[y*stride+x-4]:0,b=y?out[(y-1)*stride+x]:0,c=x>=4&&y?out[(y-1)*stride+x-4]:0;
-      let pred=filter===1?a:filter===2?b:filter===3?(a+b)>>1:0;
-      if(filter===4){const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);pred=pa<=pb&&pa<=pc?a:pb<=pc?b:c;}
-      out[y*stride+x]=(line[x]+pred)&255;
-    }
-  }
-  return {width,height,px:out};
-}
+const {readRGBA}=require('./png.cjs');
 function headWidth({width,px},frame){
   const fur=(x,y)=>{const i=(y*width+frame*256+x)*4,[r,g,b,a]=px.subarray(i,i+4);
     return a>128&&r>200&&g>100&&g<200&&b>110&&b<210&&r-g>40;};
